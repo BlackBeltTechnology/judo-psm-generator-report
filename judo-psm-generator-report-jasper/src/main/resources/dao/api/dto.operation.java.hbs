@@ -1,0 +1,31 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+public interface {{ operationClassName self }} {
+
+{{# each self.allOperations as | operation | }}
+    /**
+     * {{ operation.documentation.decorateWithAsterisks }}
+     *
+    {{# if (hasParam operation) }}
+     * @param {{ operation.input.name ~}}
+        {{# if (hasDocumentation operation.input) }}
+            {{ operation.input.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.input.type }}
+        {{/ if }}
+    {{/ if }}
+    {{# if (hasReturn operation)}}
+     * @return
+        {{~# if (hasDocumentation operation.output) }}
+            {{ operation.output.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.output.type }}
+        {{/ if }}
+    {{/ if }}
+     */
+    {{{ operationMethod operation }}} {{ operationThrows operation }};
+
+{{/ each }}
+}

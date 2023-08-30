@@ -8,7 +8,7 @@
         <version>${revision}</version>
     </parent>
 
-    <artifactId>judo-psm-generator-generator-test</artifactId>
+    <artifactId>judo-psm-generator-report-test</artifactId>
     <packaging>bundle</packaging>
 
     <name>JUDO PSM Report Generator Test</name>
@@ -23,7 +23,12 @@
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
-            <artifactId>judo-psm-generator-report-jasper</artifactId>
+            <artifactId>judo-psm-generator-report-jasper-java</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-report-jasper-report</artifactId>
         </dependency>
 
         <dependency>
@@ -85,6 +90,12 @@
             <scope>provided</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk15on</artifactId>
+            <version>1.70</version>
+        </dependency>
+
     </dependencies>
     <build>
         <pluginManagement>
@@ -95,7 +106,8 @@
                     <configuration>
                         <uris>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-report-common:${project.version}</uri>
-                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-report-jasper:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-report-jasper-java:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-report-jasper-report:${project.version}</uri>
                         </uris>
                         <type>psm-report</type>
                         <contextAccessor>hu.blackbelt.judo.psm.generator.report.jasper.StoredVariableHelper</contextAccessor>
@@ -117,6 +129,41 @@
                         </dependency>
                     </dependencies>
                 </plugin>
+
+                <plugin>
+                    <groupId>com.pro-crafting.tools</groupId>
+                    <artifactId>jasperreports-plugin</artifactId>
+                    <version>3.5.1</version>
+                    <configuration>
+                        <compiler>net.sf.jasperreports.engine.design.JRJdtCompiler</compiler>
+                        <outputDirectory>${project.build.directory}/classes/report</outputDirectory>
+                        <outputFileExt>.jasper</outputFileExt>
+                        <xmlValidation>true</xmlValidation>
+                        <verbose>false</verbose>
+                        <numberOfThreads>4</numberOfThreads>
+                        <failOnMissingSourceDirectory>true</failOnMissingSourceDirectory>
+                        <sourceScanner>org.codehaus.plexus.compiler.util.scan.StaleSourceScanner</sourceScanner>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>net.sf.jasperreports</groupId>
+                            <artifactId>jasperreports</artifactId>
+                            <version>6.20.5</version>
+                            <exclusions>
+                                <exclusion>
+                                    <groupId>com.github.librepdf</groupId>
+                                    <artifactId>openpdf</artifactId>
+                                </exclusion>
+                            </exclusions>
+                        </dependency>
+                        <dependency>
+                            <groupId>com.github.librepdf</groupId>
+                            <artifactId>openpdf</artifactId>
+                            <version>1.3.30</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+
             </plugins>
         </pluginManagement>
         <plugins>
@@ -476,26 +523,6 @@
                 </executions>
             </plugin>
 
-            <!--
-                                <plugin>
-                                    <groupId>org.apache.maven.plugins</groupId>
-                                    <artifactId>maven-verifier-plugin</artifactId>
-                                    <version>1.1</version>
-                                    <configuration>
-                                        <verificationFile>src/test/verifier/verification.xml</verificationFile>
-                                    </configuration>
-                                    <executions>
-                                        <execution>
-                                            <id>verify-files</id>
-                                            <phase>test</phase>
-                                            <goals>
-                                                <goal>verify</goal>
-                                            </goals>
-                                        </execution>
-                                    </executions>
-                                </plugin>
-            -->
-
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -509,34 +536,298 @@
                         </goals>
                         <configuration>
                             <sources>
-                                <source>${basedir}/target/generated-sources/psm/report/AbstractModel</source>
-                                <source>${basedir}/target/generated-sources/psm/report/AssociationRelationships</source>
-                                <source>${basedir}/target/generated-sources/psm/report/CompositionRelationships</source>
-                                <source>${basedir}/target/generated-sources/psm/report/ContainerDerived</source>
-                                <source>${basedir}/target/generated-sources/psm/report/ContainsModel</source>
-                                <source>${basedir}/target/generated-sources/psm/report/Functions</source>
-                                <source>${basedir}/target/generated-sources/psm/report/FunctionsExternals</source>
-                                <source>${basedir}/target/generated-sources/psm/report/NavigationTest</source>
-                                <source>${basedir}/target/generated-sources/psm/report/northwind</source>
-                                <source>${basedir}/target/generated-sources/psm/report/Operators</source>
-                                <source>${basedir}/target/generated-sources/psm/report/Primitives</source>
-                                <source>${basedir}/target/generated-sources/psm/report/QueryModel</source>
-                                <source>${basedir}/target/generated-sources/psm/report/SalesModel</source>
-                                <source>${basedir}/target/generated-sources/psm/report/SalesModel2</source>
-                                <source>${basedir}/target/generated-sources/psm/report/SalesModel3</source>
-                                <source>${basedir}/target/generated-sources/psm/report/SalesModelContract</source>
-                                <source>${basedir}/target/generated-sources/psm/report/TaskModel</source>
-                                <source>${basedir}/target/generated-sources/psm/report/TernaryTest</source>
-                                <source>${basedir}/target/generated-sources/psm/report/Northwind-Esm</source>
-                                <source>${basedir}/target/generated-sources/psm/report/BinaryTypeTest</source>
-                                <source>${basedir}/target/generated-sources/psm/report/ParameterizedQueryTest</source>
-                                <source>${basedir}/target/generated-sources/psm/report/FormsTest</source>
-                                <source>${basedir}/target/generated-sources/psm/report/TestTransferObjectConstructor</source>
+                                <source>${basedir}/target/generated-sources/psm/report/AbstractModel/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/AssociationRelationships/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/CompositionRelationships/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/ContainerDerived/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/ContainsModel/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/Functions/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/FunctionsExternals/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/NavigationTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/northwind/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/Operators/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/Primitives/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/QueryModel/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/SalesModel/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/SalesModel2/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/SalesModel3/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/SalesModelContract/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/TaskModel/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/TernaryTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/Northwind-Esm/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/BinaryTypeTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/ParameterizedQueryTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/FormsTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/TestTransferObjectConstructor/java</source>
                             </sources>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
+            
+            <plugin>
+                <groupId>com.pro-crafting.tools</groupId>
+                <artifactId>jasperreports-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+
+
+                    <execution>
+                        <id>compile-report-AbstractModel</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/AbstractModel/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-AssociationRelationships</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/AssociationRelationships/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-CompositionRelationships</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/CompositionRelationships/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-ContainerDerived</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/ContainerDerived/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-ContainsModel</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/ContainsModel/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-Functions</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/Functions/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-FunctionsExternals</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/FunctionsExternals/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-NavigationTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/NavigationTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-northwind</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/northwind/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-Operators</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/Operators/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-Primitives</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/Primitives/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-QueryModel</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/QueryModel/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-SalesModel</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/SalesModel/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-SalesModel2</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/SalesModel2/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-SalesModel3</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/SalesModel3/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-SalesModelContract</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/SalesModelContract/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-TaskModel</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/TaskModel/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-TernaryTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/TernaryTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-Northwind-Esm</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/Northwind-Esm/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-BinaryTypeTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/BinaryTypeTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-ParameterizedQueryTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/ParameterizedQueryTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-FormsTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/FormsTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-TestTransferObjectConstructor</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/TestTransferObjectConstructor/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                </executions>
+            </plugin>
+
         </plugins>
     </build>
 </project>

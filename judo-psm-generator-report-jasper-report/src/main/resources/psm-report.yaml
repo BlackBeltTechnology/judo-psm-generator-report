@@ -1,0 +1,19 @@
+templates:
+
+ - name: DataAdapter.jrdax
+   pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'DataAdapter.jrdax'"
+   templateName: jasper/data-adapter.jrdax.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false
+
+ - name: MasterReport.jrxml
+   pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'Master.jrxml'"
+   templateName: jasper/master-report.jrxml.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false
+
+ - name: SubReport.jrxml
+   pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'Sub.jrxml'"
+   templateName: jasper/sub-report.jrxml.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false

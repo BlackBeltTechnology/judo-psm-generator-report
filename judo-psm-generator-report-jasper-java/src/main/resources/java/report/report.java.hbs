@@ -1,0 +1,43 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementReportPackageName self }};
+
+import {{ modelReportPackageName model }}.utils.ReportUtil;
+import {{ namedElementApiPackageName self }}.{{ dtoName self }};
+
+import java.io.*;
+import java.util.HashMap;
+import java.util.Map;
+
+
+public class {{ dtoName self }}Report {
+
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, File file) {
+        try (OutputStream stream = new FileOutputStream(file)) {
+            generate{{ dtoName self }}Report(outpuType, dto, stream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        };
+    }
+
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, OutputStream output) {
+        Map<String, Object> parameters = new HashMap();
+
+
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    {{# if relation.isCollectionRelation }}
+        parameters.put("{{ relation.name }}SubReportPath", ReportUtil.getPrefixedPath({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}/"));
+        ReportUtil.getReport({{ dtoName self }}Report.class,
+                "/report/{{ namedElementJasperParentPath relation.target }}",
+                "{{ dtoName relation.target }}Sub");
+    {{/ if }}
+{{/ each }}
+
+        ReportUtil.generateReport(outpuType, new {{ dtoName self }}DataSource(dto),
+                {{ dtoName self }}Report.class,
+                "/report/{{ namedElementJasperParentPath self }}",
+                "{{ dtoName self }}Master",
+                parameters,
+                output);
+    }
+}

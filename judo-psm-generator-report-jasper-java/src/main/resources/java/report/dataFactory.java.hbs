@@ -1,0 +1,48 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementReportPackageName self }};
+
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import com.google.common.collect.ImmutableList;
+
+import {{ modelReportPackageName model }}.utils.PrimitiveFactory;
+import {{ namedElementApiPackageName self }}.{{ dtoName self }};
+import net.sf.jasperreports.engine.JRDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRField;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRAbstractBeanDataSourceProvider;
+
+public class {{ dtoName self }}DataFactory {
+    
+    public static {{ dtoName self }} create{{ dtoName self }}() {
+        return {{ dtoName self }}.builder()
+
+            {{# each self.allModifiableAttributes as | attribute | }}
+            .with{{ attribute.name.firstToUpperCase }}({{{ attributeFactoryDefinition attribute }}})
+            {{/ each }}
+            {{# each self.allModifiableEmbeddedMappedRelation as | relation | }}
+                {{# if relation.isCollectionRelation }}
+            .with{{ relation.name.firstToUpperCase }}({{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}Collection(40))
+                {{ else }}
+            .with{{ relation.name.firstToUpperCase }}({{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}())
+                {{/ if}}
+            {{/ each }}
+            .build();
+    }
+
+    public static List<{{ dtoName self }}> create{{ dtoName self }}Collection(int num) {
+        List<{{ dtoName self }}> ret = new ArrayList<>();
+        for (int i = 0; i<num; i++) {
+            ret.add(create{{ dtoName self }}());
+        }
+        return ret;
+    }
+}

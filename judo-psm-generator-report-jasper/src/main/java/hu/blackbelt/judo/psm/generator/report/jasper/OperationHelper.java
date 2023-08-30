@@ -38,7 +38,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaApiHelper.*;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.safeName;
 import static hu.blackbelt.judo.psm.generator.report.jasper.ModelHelper.*;
@@ -48,6 +48,7 @@ import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.isE
 @TemplateHelper
 public class OperationHelper {
 
+    /*
     public static Boolean hasReturn(TransferOperation transferOperation) {
         return transferOperation.getOutput() != null;
     }
@@ -118,7 +119,7 @@ public class OperationHelper {
                 || transferOperation.getOutput().getCardinality().getUpper() > 1);
 
         if (opHasParam) {
-            String inputType = namedElementApiFqName(transferOperation.getInput().getType());
+            String inputType = namedElementReportFqName(transferOperation.getInput().getType());
             map.put("InputTypeSingle", inputType);
             if (opHasParamMany) {
                 inputType = "java.util.Collection<" + inputType + ">";
@@ -127,7 +128,7 @@ public class OperationHelper {
             map.put("InputName", safeName(transferOperation.getInput().getName()));
         }
         if (opHasReturn) {
-            String returnTypeName = namedElementApiFqName(transferOperation.getOutput().getType());
+            String returnTypeName = namedElementReportFqName(transferOperation.getOutput().getType());
             map.put("ReturnTypeSingle", returnTypeName);
             if (opIsMany) {
                 returnTypeName = "java.util.Collection<" + returnTypeName + ">";
@@ -135,7 +136,7 @@ public class OperationHelper {
             map.put("ReturnType", returnTypeName);
             map.put("ReturnName", safeName(transferOperation.getOutput().getName()));
         }
-        map.put("ThisType", namedElementApiFqName((TransferObjectType) transferOperation.eContainer()));
+        map.put("ThisType", namedElementReportFqName((TransferObjectType) transferOperation.eContainer()));
 
         String opReturnTemplate = "";
         if (opIsMany) {
@@ -329,5 +330,5 @@ public class OperationHelper {
         }
         return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + namedElement.getName() + "#" + transferOperation.getName();
     }
-
+    */
 }

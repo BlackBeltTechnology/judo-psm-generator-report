@@ -1,0 +1,190 @@
+{{> fragment.header.hbs }}
+
+package {{ modelReportPackageName self }}.utils;
+
+import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.export.HtmlExporter;
+import net.sf.jasperreports.engine.export.JRCsvExporter;
+import net.sf.jasperreports.engine.export.JRPdfExporter;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.engine.util.JRSaver;
+import net.sf.jasperreports.export.*;
+
+import java.io.*;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+
+@Slf4j
+public class ReportUtil {
+    public enum OutpuType {
+        PDF, XLSX, CSV, HTML
+    }
+
+    private static final Path tmp;
+
+    static {
+        try {
+            tmp = Files.createTempDirectory(null);
+            tmp.toFile().deleteOnExit();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static String getPrefixedPath(Class clazz) {
+        return new File(tmp.toFile(), clazz.getName() + "-").getAbsolutePath();
+    }
+
+    public static String getPathForReport(Class clazz, String name) {
+        return new File(getPrefixedPath(clazz) + name).getAbsolutePath();
+    }
+
+    public static JasperReport getReport(Class clazz, String pathInJar, String targetName) {
+        JasperReport report;
+        try {
+            URL jasperUrl = clazz.getResource(pathInJar + "/" + targetName + ".jasper");
+            if (jasperUrl != null) {
+                report = (JasperReport) JRLoader.loadObject(jasperUrl);
+                JRSaver.saveObject(report, getPathForReport(clazz, targetName + ".jasper"));
+            } else if (new File(getPathForReport(clazz, targetName)).exists()) {
+                report = (JasperReport) JRLoader.loadObject(new File(getPathForReport(clazz, targetName)));
+            } else {
+                // The compilation does not work in OSGi environment
+                InputStream stream = clazz.getResourceAsStream(pathInJar + "/" + targetName + ".jrxml");
+                report = JasperCompileManager.compileReport(stream);
+                JRSaver.saveObject(report, getPathForReport(clazz, targetName + ".jasper"));
+            }
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+        return report;
+    }
+
+    private static OutputStreamExporterOutput getExporterOutputFromOutputStream(OutputStream outputStream) {
+        return new OutputStreamExporterOutput() {
+            @Override
+            public OutputStream getOutputStream() {
+                return outputStream;
+            }
+
+            @Override
+            public void close() {
+
+            }
+        };
+    }
+
+    public static WriterExporterOutput getWriterExporterOutputFromOutputStream(OutputStream outputStream) {
+        return new WriterExporterOutput() {
+            @Override
+            public String getEncoding() {
+                return "UTF-8";
+            }
+
+            @Override
+            public Writer getWriter() {
+                try {
+                    return new OutputStreamWriter(outputStream, getEncoding());
+                } catch (UnsupportedEncodingException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+
+            @Override
+            public void close() {
+            }
+        };
+    }
+
+    public static JasperPrint fillReport(JRDataSource ds, Class clazz, String pathInJar, String name, Map<String, Object> parameters) {
+        JasperPrint jasperPrint = null;
+        try {
+            jasperPrint = JasperFillManager.fillReport(getReport(clazz, pathInJar, name), parameters, ds);
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+        return jasperPrint;
+    }
+
+    private static void exportPdf(JasperPrint jasperPrint, OutputStream output) {
+        JRPdfExporter exporter = new JRPdfExporter();
+
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(getExporterOutputFromOutputStream(output));
+
+        SimplePdfReportConfiguration reportConfig = new SimplePdfReportConfiguration();
+        reportConfig.setSizePageToContent(true);
+        reportConfig.setForceLineBreakPolicy(false);
+
+        SimplePdfExporterConfiguration exportConfig = new SimplePdfExporterConfiguration();
+
+        exportConfig.setEncrypted(true);
+        exportConfig.setAllowedPermissionsHint("PRINTING");
+
+        exporter.setConfiguration(reportConfig);
+        exporter.setConfiguration(exportConfig);
+
+        try {
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void exportXlsx(JasperPrint jasperPrint, OutputStream output) {
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(getExporterOutputFromOutputStream(output));
+
+        SimpleXlsxReportConfiguration reportConfig = new SimpleXlsxReportConfiguration();
+        reportConfig.setSheetNames(new String[]{"Export Data"});
+        exporter.setConfiguration(reportConfig);
+        try {
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void exportCsv(JasperPrint jasperPrint, OutputStream output) {
+        JRCsvExporter exporter = new JRCsvExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(getWriterExporterOutputFromOutputStream(output));
+        try {
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void exportHtml(JasperPrint jasperPrint, OutputStream output) {
+        HtmlExporter exporter = new HtmlExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+
+        SimpleHtmlExporterOutput simpleHtmlExporterOutput = new SimpleHtmlExporterOutput(output);
+        exporter.setExporterOutput(simpleHtmlExporterOutput);
+        try {
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void generateReport(OutpuType outpuType, JRDataSource ds, Class clazz, String pathInJar,
+                                      String name, Map<String, Object> parameters, OutputStream output) {
+        JasperPrint jasperPrint = fillReport(ds, clazz, pathInJar, name, parameters);
+        if (outpuType == OutpuType.PDF) {
+            exportPdf(jasperPrint, output);
+        } else if (outpuType == OutpuType.XLSX) {
+            exportXlsx(jasperPrint, output);
+        } else if (outpuType == OutpuType.CSV) {
+            exportCsv(jasperPrint, output);
+        } else if (outpuType == OutpuType.HTML) {
+            exportHtml(jasperPrint, output);
+        }
+    }
+}

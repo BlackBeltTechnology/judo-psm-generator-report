@@ -35,6 +35,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.apiPackageName;
 
 @TemplateHelper
 public class JavaNamespaceHelper extends StaticMethodValueResolver {
@@ -114,6 +115,20 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
         return fqName((Namespace) namedElement.eContainer(), "/", true).toLowerCase() +
                 '/' + safeNamedElementOriginalNameWithSeparator(namedElement, "/");
     }
+
+    public static String namedElementApiPackageName(NamedElement namedElement) {
+        return apiPackageName() + namedElementPackageName(namedElement);
+    }
+
+    public static String namedElementApiFqName(NamedElement namedElement) {
+        return apiPackageName() + namedElementPackageName(namedElement) +
+                "." + safeNamedElementOriginalNameForClassNames(namedElement);
+    }
+
+    public static String namedElementApiParentPath(NamedElement namedElement) {
+        return apiPackageName().replaceAll("\\.", "/" ) + namedElementParentPath(namedElement);
+    }
+
 
     public static String namedElementLogicalName(NamedElement namedElement) {
         return fqName((Namespace) namedElement.eContainer(), PsmUtils.NAMESPACE_SEPARATOR, false) +

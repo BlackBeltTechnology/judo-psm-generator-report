@@ -22,22 +22,16 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
 
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
-import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.namespace.Annotation;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
-import hu.blackbelt.judo.meta.psm.type.*;
 import org.eclipse.emf.common.util.EList;
-
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaApiHelper.className;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaApiHelper.namedElementApiPackageName;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.fqName;
 
 @TemplateHelper
 public class AttributeHelper extends StaticMethodValueResolver {
 
+    /*
     @Override
     public Object resolve(Object context, String name) {
         if (context instanceof TransferAttribute) {
@@ -50,6 +44,7 @@ public class AttributeHelper extends StaticMethodValueResolver {
         }
         return super.resolve(context, name);
     }
+    */
 
     public static boolean isParametrizedAttribute(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
@@ -62,7 +57,6 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 || hasQueryWithoutParamAnnotation(transferAttribute)
                 || hasDefaultValueAnnotation(transferAttribute);
     }
-
 
     public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
@@ -88,12 +82,11 @@ public class AttributeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isOptionalAttribute(TransferAttribute transferAttribute) {
-        return StoredVariableHelper.isGenerateOptionalTypes() && !transferAttribute.isRequired();
+        return !transferAttribute.isRequired();
     }
 
     public static boolean hasAnnotation(EList<Annotation> annotations, String name){
         return annotations.stream().anyMatch(ann -> name.equals(ann.getName()));
     }
-
 
 }

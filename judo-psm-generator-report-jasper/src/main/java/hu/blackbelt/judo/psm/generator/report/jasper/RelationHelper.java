@@ -35,6 +35,7 @@ import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.isM
 @TemplateHelper
 public class RelationHelper extends StaticMethodValueResolver {
 
+    /*
     @Override
     public Object resolve(Object context, String name) {
         if (context instanceof TransferObjectRelation) {
@@ -169,6 +170,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     public static boolean isStaticNavigation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof StaticNavigation;
     }
+    */
 
     public static boolean isParameterizedRelation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null
@@ -176,6 +178,7 @@ public class RelationHelper extends StaticMethodValueResolver {
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
+    /*
     public static boolean isRelationOptionalType(TransferObjectRelation transferObjectRelation) {
         return StoredVariableHelper.isGenerateOptionalTypes() && !transferObjectRelation.isRequired();
     }
@@ -201,6 +204,5 @@ public class RelationHelper extends StaticMethodValueResolver {
                     + PsmUtils.NAMESPACE_SEPARATOR + transferObjectRelation.getName());
         }
     }
-
-
+    */
 }

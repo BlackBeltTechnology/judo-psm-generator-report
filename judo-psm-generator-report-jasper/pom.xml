@@ -11,7 +11,7 @@
     <artifactId>judo-psm-generator-report-jasper</artifactId>
     <packaging>bundle</packaging>
 
-    <name>JUDO PSM Generator Jasper Report</name>
+    <name>JUDO PSM Report Generator</name>
     <description>JUDO PSM Jasper Report Generator, helpers and templates</description>
 
 </project>

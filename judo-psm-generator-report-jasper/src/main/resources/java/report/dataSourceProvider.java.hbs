@@ -1,0 +1,45 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementReportPackageName self }};
+
+// TODO
+// import hu.blackbelt.judo.platform.northwind.esm.report.NorthwindDataFactory;
+import {{ modelReportPackageName model }}.utils.ReportField;
+import net.sf.jasperreports.engine.JRDataSource;
+import net.sf.jasperreports.engine.JRDataSourceProvider;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRField;
+import net.sf.jasperreports.engine.JasperReport;
+
+public class {{ dtoName self }}DataSourceProvider implements JRDataSourceProvider {
+
+	@Override
+	public JRDataSource create(JasperReport report) throws JRException {
+		return new {{ dtoName self }}DataSource();
+            // TODO
+            // NorthwindDataFactory.createInternationalOrderInfoCollection(10, 40));
+	}
+
+	@Override
+	public void dispose(JRDataSource dataSource) throws JRException {		
+	}
+
+	@Override
+	public JRField[] getFields(JasperReport report) throws JRException, UnsupportedOperationException {
+        {{# each self.allReportAttributes as | attribute | }}
+        JRField {{ safeName attribute.name }} = new ReportField("{{ attribute.name }}", "", {{{ attributeTargetBareTypeDefinition attribute }}}.class);
+        {{/ each }}
+
+        return new JRField[] {
+            {{# each self.allReportAttributes as | attribute | }}
+                {{ safeName attribute.name }}{{# unless @last }}, {{/ unless }}
+            {{/ each }}
+        };
+	}
+
+	@Override
+	public boolean supportsGetFieldsOperation() {
+		return true;
+	}
+}
+

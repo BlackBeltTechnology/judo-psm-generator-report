@@ -20,6 +20,7 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  * #L%
  */
 
+import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
@@ -31,10 +32,12 @@ import hu.blackbelt.judo.meta.psm.type.*;
 import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.allAssociations;
-import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.isDao;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.*;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.namedElementReportParentPath;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.reportPackageName;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
@@ -61,6 +64,36 @@ public class ModelHelper extends StaticMethodValueResolver {
         return null;
     }
 
+    public static String modelReportPackageName(Model namedElement) {
+        return reportPackageName() + safeNamedElementOriginalNameWithSeparator(namedElement, ".");
+    }
+
+    public static String modelReportFqName(Model namedElement) {
+        return reportPackageName() + modelReportPackageName(namedElement) +
+                "." + safeNamedElementOriginalNameForClassNames(namedElement);
+    }
+
+    public static String modelReportParentPath(Model namedElement) {
+        return reportPackageName().replaceAll("\\.", "/" ) +
+                '/' + safeNamedElementOriginalNameWithSeparator(namedElement, "/");
+    }
+
+    /*
+    public static String modelReportUtilsPackageName(Model namedElement) {
+        return reportPackageName() + ".utils." + safeNamedElementOriginalNameWithSeparator(namedElement, ".");
+    }
+
+    public static String modelReportUtilsFqName(Model namedElement) {
+        return reportPackageName() + ".utils." + modelReportUtilsPackageName(namedElement) +
+                "." + safeNamedElementOriginalNameForClassNames(namedElement);
+    }
+
+    public static String modelReportUtilsParentPath(Model namedElement) {
+        return reportPackageName().replaceAll("\\.", "/" ) + "/utils/" +
+                '/' + safeNamedElementOriginalNameWithSeparator(namedElement, "/");
+    }
+    */
+
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
@@ -69,6 +102,11 @@ public class ModelHelper extends StaticMethodValueResolver {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType().collect(Collectors.toList());
     }
 
+    public static List<TransferObjectType> allReportTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(ObjectTypeHelper::isMapped)
+                .collect(Collectors.toList());
+    }
 
     public static List<StaticNavigation> allStaticNavigation(Model model) {
         return modelWrapper(model).getStreamOfPsmDerivedStaticNavigation()
@@ -92,6 +130,7 @@ public class ModelHelper extends StaticMethodValueResolver {
                 .collect(Collectors.toList());
     }
 
+    /*
     public static String documentation(NamedElement namedElement) {
         return namedElement.getDocumentation();
     }
@@ -164,5 +203,5 @@ public class ModelHelper extends StaticMethodValueResolver {
                 .filter(OperationHelper::isCustomOperation)
                 .collect(Collectors.toList());
     }
-
+     */
 }

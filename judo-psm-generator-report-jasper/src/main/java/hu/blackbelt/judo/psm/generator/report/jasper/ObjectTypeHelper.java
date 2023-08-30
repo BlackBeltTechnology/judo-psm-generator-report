@@ -137,12 +137,11 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
 
+    /*
     public static boolean hasCustomOperation(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().stream().filter(OperationHelper::isCustomOperation).count() > 0;
     }
 
-
-/*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
 
         operations.addAll(transferObjectType.getOperations());
@@ -154,7 +153,24 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         }
         if (transferObjectType.)
     }
-*/
+    */
+
+    public static List<TransferAttribute> allReportAttributes(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> !isParametrizedAttribute(a))
+                .filter(a -> !isQueryOrDefaultValueAttribute(a))
+                .filter(a -> !a.getName().startsWith("_"))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allModifiableAttributes(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> !isParametrizedAttribute(a))
+                .filter(a -> !isQueryOrDefaultValueAttribute(a))
+                .filter(a -> !isDerivedAttribute(a))
+                .filter(a -> !a.getName().startsWith("_"))
+                .collect(Collectors.toList());
+    }
 
     public static List<TransferOperation> allOperations(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().stream()
@@ -174,8 +190,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferAttribute> allStoredAndDerivedAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
-                .filter(a -> !isQueryOrDefaultValueAttribute(a))
-                .toList();
+                .filter(a -> !isQueryOrDefaultValueAttribute(a)).collect(Collectors.toList());
     }
 
     public static List<TransferObjectRelation> allRelationsWithQueryCustomizer(TransferObjectType transferObjectType) {
@@ -195,6 +210,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 .filter(r -> r.isEmbedded()
                         && !isParameterizedRelation(r)
                         && isMapped(r.getTarget()))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParameterizedRelation(r))
                 .collect(Collectors.toList());
     }
 
@@ -247,5 +269,4 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     public static boolean transferObjectHasAnyAssociation(TransferObjectType transferObjectType) {
         return allAssociations(transferObjectType).size() > 0;
     }
-
 }

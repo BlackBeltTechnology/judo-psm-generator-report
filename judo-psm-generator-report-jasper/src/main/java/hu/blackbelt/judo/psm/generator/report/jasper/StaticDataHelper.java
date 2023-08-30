@@ -32,6 +32,7 @@ import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.
 
 @TemplateHelper
 public class StaticDataHelper extends StaticMethodValueResolver {
+    /*
     @Override
     public Object resolve(Object context, String name) {
         if (context instanceof StaticData) {
@@ -70,6 +71,5 @@ public class StaticDataHelper extends StaticMethodValueResolver {
     public static DataType staticDataType(StaticData staticData) {
         return staticData.getDataType();
     }
-
-
+    */
 }

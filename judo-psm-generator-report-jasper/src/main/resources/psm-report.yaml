@@ -1,0 +1,49 @@
+templates:
+
+ - name: AbstractDataSource.java
+   pathExpression: "'/' + #modelReportParentPath(#self) + '/utils/' + 'AbstractDataSource.java'"
+   templateName: java/utils/AbstractDataSource.java.hbs
+   factoryExpression: "#model"
+   actorTypeBased: false
+
+ - name: PrimitiveFactory.java
+   pathExpression: "'/' + #modelReportParentPath(#self) + '/utils/' + 'PrimitiveFactory.java'"
+   templateName: java/utils/PrimitiveFactory.java.hbs
+   factoryExpression: "#model"
+   actorTypeBased: false
+
+ - name: ReportField.java
+   pathExpression: "'/' + #modelReportParentPath(#self) + '/utils/' + 'ReportField.java'"
+   templateName: java/utils/ReportField.java.hbs
+   factoryExpression: "#model"
+   actorTypeBased: false
+
+ - name: ReportUtil.java
+   pathExpression: "'/' + #modelReportParentPath(#self) + '/utils/' + 'ReportUtil.java'"
+   templateName: java/utils/ReportUtil.java.hbs
+   factoryExpression: "#model"
+   actorTypeBased: false
+
+ - name: DataSource.java
+   pathExpression: "'/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataSource.java'"
+   templateName: java/report/dataSource.java.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false
+
+ - name: DataSourceProvider.java
+   pathExpression: "'/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataSourceProvider.java'"
+   templateName: java/report/dataSourceProvider.java.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false
+
+ - name: DataFactory.java
+   pathExpression: "'/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataFactory.java'"
+   templateName: java/report/dataFactory.java.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false
+
+ - name: Report.java
+   pathExpression: "'/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'Report.java'"
+   templateName: java/report/report.java.hbs
+   factoryExpression: "#allReportTransferObjectType(#model)"
+   actorTypeBased: false

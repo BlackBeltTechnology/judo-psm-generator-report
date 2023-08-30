@@ -1,0 +1,26 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementReportPackageName self }};
+
+import java.util.Collection;
+
+import com.google.common.collect.ImmutableList;
+
+import {{ modelReportPackageName model }}.utils.AbstractDataSource;
+import {{ namedElementApiPackageName self }}.{{ dtoName self }};
+import net.sf.jasperreports.engine.JRDataSource;
+
+public class {{ dtoName self }}DataSource extends AbstractDataSource<{{ dtoName self }}> {
+
+    public {{ dtoName self }}DataSource() {
+        beans = ImmutableList.<{{ dtoName self }}>of();
+    }
+
+	public {{ dtoName self }}DataSource({{ dtoName self }} param) {
+		beans = ImmutableList.<{{ dtoName self }}>of(param);
+	}
+
+	public {{ dtoName self }}DataSource(Collection<{{ dtoName self }}> params) {
+		beans = ImmutableList.<{{ dtoName self }}>copyOf(params);
+	}
+}

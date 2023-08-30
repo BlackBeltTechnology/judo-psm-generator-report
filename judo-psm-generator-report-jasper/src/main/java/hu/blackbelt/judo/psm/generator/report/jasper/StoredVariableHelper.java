@@ -44,6 +44,11 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return (String) ThreadLocalContextHolder.getVariable("apiPrefix");
     }
 
+    public static synchronized String getReportPrefixLocal() {
+        return (String) ThreadLocalContextHolder.getVariable("reportPrefix");
+    }
+
+    /*
     public static synchronized Boolean isGenerateOptionalTypes() {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("generateOptionalTypes"));
     }
@@ -55,5 +60,6 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
     public static synchronized Boolean isDebugPrint() {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("debugPrint"));
     }
+    */
 
 }

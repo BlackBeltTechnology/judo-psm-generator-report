@@ -37,6 +37,7 @@ import static hu.blackbelt.judo.psm.generator.report.jasper.ModelHelper.*;
 @TemplateHelper
 public class StaticNavigationHelper extends StaticMethodValueResolver {
 
+    /*
     @Override
     public Object resolve(Object context, String name) {
         if (context instanceof StaticNavigation) {
@@ -81,6 +82,6 @@ public class StaticNavigationHelper extends StaticMethodValueResolver {
     public static boolean isParametrizedStaticNavigation(StaticNavigation staticNavigation) {
         return staticNavigation.getGetterExpression().getParameterType() != null;
     }
-
+    */
 
 }

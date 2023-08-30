@@ -1,0 +1,159 @@
+{{> fragment.header.hbs }}
+
+package {{ modelReportPackageName self }}.utils;
+
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class PrimitiveFactory {
+	
+	public static final String WORDS[] = {
+			"accolade",
+			"circumvent",
+			"dearth",
+			"jargon",
+			"labor",
+			"ludicrous",
+			"malice",
+			"mettle",
+			"microcosm",
+			"morose",
+			"mundane",
+			"nettle",
+			"obdurate",
+			"obtain",
+			"obviate",
+			"jibe",
+			"oppress",
+			"irresolute",
+			"irksome",
+			"interpret",
+			"inscrutable",
+			"ingratiate",
+			"indefatigable",
+			"incidental",
+			"implacable",
+			"ignominy",
+			"ignominious",
+			"hypothesis",
+			"scrutinize",
+			"widespread",
+			"waive",
+			"vilify",
+			"vestige",
+			"turgid",
+			"sustain",
+			"stupendous",
+			"stable",
+			"simper",
+			"glib",
+			"retrieve",
+			"renegade",
+			"redolent",
+			"rebuke",
+			"range",
+			"querulous",
+			"proximity",
+			"prior",
+			"platitude",
+			"permeate",
+			"peremptory",
+			"bestow",
+			"credence",
+			"corpulent",
+			"copious",
+			"construe",
+			"cogent",
+			"coalesce",
+			"circumspect",
+			"candid",
+			"callous",
+			"bulwark",
+			"bucolic",
+			"bland",
+			"credible",
+			"belie",
+			"banter",
+			"bane",
+			"avarice",
+			"augment",
+			"askance",
+			"arbitrary",
+			"ambiguous",
+			"alacrity",
+			"accord",
+			"ensue",
+			"gibe",
+			"generate",
+			"frustrate",
+			"fluctuate",
+			"fiasco",
+			"feasible",
+			"fatuous",
+			"exploit",
+			"expatiate",
+			"evaluate",
+			"estimate",
+			"entreat",
+			"accede",
+			"effete",
+			"edict",
+			"divulge",
+			"distribute",
+			"discursive",
+			"disconcert",
+			"diffident",
+			"didactic",
+			"deplete",
+			"deference",
+			"zealot",
+            "zenith"
+	};
+
+	
+	public static String word() {
+	    int rnd = new Random().nextInt(WORDS.length);
+	    return WORDS[rnd];
+	}
+
+	public static String word(int num) {
+		StringBuilder sb = new StringBuilder();
+		int cnt = new Random().nextInt(num);
+		sb.append(word());
+		while (cnt > 0) {
+			sb.append(" ");
+			sb.append(word());
+			cnt--;
+		}
+		return sb.toString();
+	}
+	
+	public static Double doubleValue(int from, int to, int precision) {
+		int multiplier = 1;
+		for (int i=0; i<precision; i++) {
+			multiplier *= 10;
+		}
+		double number = ((double) ((from * multiplier) + ThreadLocalRandom.current().nextInt((to - from) * multiplier))) / (double) multiplier;
+		return number;
+	}
+
+
+	public static Integer intValue(int from, int to) {
+		int number = from + ThreadLocalRandom.current().nextInt((to - from));
+		return number;
+	}
+
+    public static Long longValue(long from, long to) {
+        long number = from + ThreadLocalRandom.current().nextLong((to - from));
+        return number;
+    }
+
+    public static java.math.BigDecimal bigDecimalValue(int from, int to) {
+        int number = from + ThreadLocalRandom.current().nextInt((to - from));
+        return new java.math.BigDecimal(number);
+    }
+
+    public static Boolean boolValue() {
+        return ThreadLocalRandom.current().nextInt(100) % 2 > 0;
+    }
+}

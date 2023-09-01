@@ -103,6 +103,11 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return (transferObjectType instanceof MappedTransferObjectType);
     }
 
+
+    public static boolean isParameterTransferObject(TransferObjectType transferObjectType) {
+        return transferObjectType.getAnnotations().stream().filter(a -> a.getName().equals("ParameterObject")).findAny().isPresent();
+    }
+
     public static List<TransferAttribute> allReportAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
                 .filter(a -> !isParametrizedAttribute(a))
@@ -156,7 +161,8 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> r.isEmbedded()
-                        && !isParameterizedRelation(r))
+                        && !isParameterizedRelation(r)
+                        && !isEntity(r.getTarget()))
                 .collect(Collectors.toList());
     }
 

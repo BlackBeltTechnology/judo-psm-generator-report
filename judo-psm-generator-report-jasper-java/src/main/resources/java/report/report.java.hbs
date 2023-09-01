@@ -24,7 +24,7 @@ public class {{ dtoName self }}Report {
         Map<String, Object> parameters = new HashMap();
 
 
-{{# each self.allEmbeddedMappedRelation as | relation | }}
+{{# each self.allEmbeddedRelation as | relation | }}
     {{# if relation.isCollectionRelation }}
         parameters.put("{{ relation.name }}SubReportPath", ReportUtil.getPrefixedPath({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}/"));
         ReportUtil.getReport({{ dtoName self }}Report.class,

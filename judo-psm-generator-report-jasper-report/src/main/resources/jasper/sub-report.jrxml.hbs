@@ -11,7 +11,7 @@
         rightMargin="20"
         topMargin="20"
         bottomMargin="20"
-        uuid="{{ subReportId self }}">
+        uuid="{{ transferUuid5 self 'subReportId'}}">
 
     <property name="com.jaspersoft.studio.data.defaultdataadapter" value="{{ dtoName self }}DataAdapter"/>
 	<import value="{{ modelReportPackageName model }}.utils.*"/>
@@ -19,6 +19,7 @@
 		<![CDATA[]]>
 	</queryString>
 
+	<field name="__identifier" class="java.util.UUID"/>
     <!-- Attributes -->
     {{# each self.allReportAttributes as | attribute | }}
     <field name ="{{ attribute.name }}" class = "{{{ attributeTargetBareTypeDefinition attribute }}}"/>
@@ -29,10 +30,23 @@
 	</background>
 	<columnHeader>
 		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="-20" y="0" width="300" height="20" uuid="{{ transferUuid5 self 'subReportIdStaticTextElement'}}">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="{{ transferUuid5 self 'subReportIdStaticTextConnectionId'}}"/>
+				</reportElement>
+				<text><![CDATA[{{ dtoName self }} ID]]></text>
+			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
 		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="-20" y="0" width="300" height="14" uuid="{{ transferUuid5 self 'subReportIdFieldElement'}}">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="{{ transferUuid5 self 'subReportIdFieldConnectionId'}}"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{__identifier}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
+
 </jasperReport>

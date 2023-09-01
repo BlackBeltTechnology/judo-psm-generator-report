@@ -23,19 +23,23 @@ import net.sf.jasperreports.engine.data.JRAbstractBeanDataSourceProvider;
 public class {{ dtoName self }}DataFactory {
     
     public static {{ dtoName self }} create{{ dtoName self }}() {
-        return {{ dtoName self }}.builder()
+        java.util.Map<String, Object> dto = new java.util.HashMap<>();
+        dto.put("__identifier", java.util.UUID.randomUUID());
+        {{# each self.allAttributes as | attribute | }}
+        dto.put("{{ attribute.name }}", {{{ attributeFactoryDefinition attribute }}});
+        {{/ each }}
+        {{# each self.allEmbeddedRelation as | relation | }}
+            {{# if relation.isCollectionRelation }}
+        dto.put("{{ relation.name }}", {{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}Collection(40));
+            {{ else }}
+        dto.put("{{ relation.name }}", {{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}());
+            {{/ if}}
+        {{/ each }}
 
-            {{# each self.allModifiableAttributes as | attribute | }}
-            .with{{ attribute.name.firstToUpperCase }}({{{ attributeFactoryDefinition attribute }}})
-            {{/ each }}
-            {{# each self.allModifiableEmbeddedMappedRelation as | relation | }}
-                {{# if relation.isCollectionRelation }}
-            .with{{ relation.name.firstToUpperCase }}({{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}Collection(40))
-                {{ else }}
-            .with{{ relation.name.firstToUpperCase }}({{ namedElementReportPackageName relation.target }}.{{ dtoName relation.target }}DataFactory.create{{ dtoName relation.target }}())
-                {{/ if}}
-            {{/ each }}
-            .build();
+        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ dtoName self }}.class)
+                .withMapNullToOptionalAbsent(false)
+                .withMap(dto)
+        .newInstance();
     }
 
     public static List<{{ dtoName self }}> create{{ dtoName self }}Collection(int num) {

@@ -38,6 +38,7 @@ import java.util.stream.Collectors;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.namedElementReportParentPath;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.reportPackageName;
+import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.*;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
@@ -75,7 +76,14 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectType> allReportTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isMapped)
+                .filter(o -> !o.isOptional())
+                .filter(o -> !o.isAccessPoint())
+                .filter(o -> !o.isQueryCustomizer())
+                .filter(o -> !isParameterTransferObject(o))
+                .filter(o -> !isMetadataType(o))
+                .filter(o -> !isActorType(o))
+                .filter(o -> !isEntity(o))
+                .filter(o -> !isGetRangeInputType(o))
                 .collect(Collectors.toList());
     }
 

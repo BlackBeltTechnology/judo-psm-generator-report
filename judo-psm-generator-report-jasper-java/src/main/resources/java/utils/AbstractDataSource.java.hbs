@@ -41,15 +41,6 @@ public class AbstractDataSource<T> implements JRDataSource {
 		if (o instanceof Optional) {
 			o = ((Optional) o).orElse(null);
 		}
-		if (o instanceof LocalDate) {
-			o = java.sql.Date.valueOf((LocalDate) o);
-		}
-		if (o instanceof LocalTime) {
-			o = ((LocalTime) o).getHour() + ":" + ((LocalTime) o).getMinute();
-		}
-		if (o instanceof LocalDateTime) {
-			o = java.sql.Timestamp.valueOf((LocalDateTime) o);
-		}
 		return o;
 	}
 

@@ -174,10 +174,9 @@ public class JavaReportHelper extends StaticMethodValueResolver {
                 }
             }
         } else if (dataType instanceof EnumerationType) {
-            return enumFqName((EnumerationType) dataType)
-                    + ".getByOrdinal(PrimitiveFactory.intValue(0, java.util.Arrays.stream("
-                    + enumFqName((EnumerationType) dataType)
-                    + ".values()).map(e -> e.getOrdinal()).collect(java.util.stream.Collectors.toList()).size()-1))";
+            return enumFqName((EnumerationType) dataType) + ".getByOrdinal(" +
+                    "java.util.Arrays.stream(" + enumFqName((EnumerationType) dataType) + ".values()).map(l -> l.getOrdinal()).collect(java.util.stream.Collectors.toList())" +
+                    ".get(PrimitiveFactory.intValue(0, " + enumFqName((EnumerationType) dataType) + ".values().length - 1)))";
         } else if (dataType instanceof MeasuredType) {
             if (dataType.isInteger()) {
                 return  "PrimitiveFactory.intValue(1, 40)";
@@ -217,22 +216,13 @@ public class JavaReportHelper extends StaticMethodValueResolver {
         return relatedType;
     }
 
-    public static String reportId(TransferObjectType transferObjectType) {
-        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName(transferObjectType) + "/reportId").toString();
+    public static String transferUuid5(TransferObjectType transferObjectType, String selector) {
+        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName(transferObjectType) + "/" + selector).toString();
     }
 
-    public static String subReportId(TransferObjectType transferObjectType) {
-        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName(transferObjectType) + "/subReportId").toString();
+    public static String relationUuid5(TransferObjectRelation relation, String selector) {
+        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName((TransferObjectType) relation.eContainer()) + "." + relation.getName() + "/" + selector).toString();
     }
-
-    public static String subReportRelationId(TransferObjectRelation relation) {
-        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName((TransferObjectType) relation.eContainer()) + "." + relation.getName() + "/subReportId").toString();
-    }
-
-    public static String subDataSetId(TransferObjectRelation relation) {
-        return UUIDType5.nameUUIDFromNamespaceAndString(NAMESPACE_URL, namedElementFqName((TransferObjectType) relation.eContainer()) + "." + relation.getName() + "/subDataSetId").toString();
-    }
-
 
     public static String curly(String string) {
         return "{" + string + "}";

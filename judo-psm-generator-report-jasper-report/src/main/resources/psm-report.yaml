@@ -1,5 +1,12 @@
 templates:
 
+ - name: report-placeholder
+   pathExpression: "'/resources/report/.gitkeep'"
+   templateName: jasper/gitkeep
+   copy: true
+   factoryExpression: "#model"
+   actorTypeBased: false
+
  - name: DataAdapter.jrdax
    pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'DataAdapter.jrdax'"
    templateName: jasper/data-adapter.jrdax.hbs

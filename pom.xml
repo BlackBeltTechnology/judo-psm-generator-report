@@ -47,7 +47,7 @@
         <judo-dao-api-version>1.0.4.20231116_201621_0bd3620b_develop</judo-dao-api-version>
         <judo-sdk-common-version>1.0.4.20231117_040610_e60158e5_develop</judo-sdk-common-version>
         <judo-dispatcher-api-version>1.0.3.20230826_230134_1ce94d88_develop</judo-dispatcher-api-version>
-        <judo-psm-generator-sdk-core-version>1.0.0.20231117_110038_aeb8f581_feature_JNG_5286_Builder_contains_relation_for_dao_create</judo-psm-generator-sdk-core-version>
+        <judo-psm-generator-sdk-core-version>1.0.0.20231117_132235_c3e941a5_feature_JNG_5286_Builder_contains_relation_for_dao_create</judo-psm-generator-sdk-core-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>

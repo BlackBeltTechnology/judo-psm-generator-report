@@ -36,10 +36,7 @@ public class {{ dtoName self }}DataFactory {
             {{/ if}}
         {{/ each }}
 
-        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ dtoName self }}.class)
-                .withMapNullToOptionalAbsent(false)
-                .withMap(dto)
-        .newInstance();
+        return {{ dtoName self }}.from(dto);
     }
 
     public static List<{{ dtoName self }}> create{{ dtoName self }}Collection(int num) {

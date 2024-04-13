@@ -25,7 +25,6 @@ import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
-import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.*;
@@ -35,7 +34,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.report.jasper.AttributeHelper.*;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.namedElementReportPackageName;
 import static hu.blackbelt.judo.psm.generator.report.jasper.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.RelationHelper.*;
 
@@ -104,13 +102,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         }
     };
 
-    private static LoadingCache<TransferObjectType, Boolean> iisGetRangeInputTypeLoadingCache =
+    private static LoadingCache<TransferObjectType, Boolean> isGetRangeInputTypeLoadingCache =
             CacheBuilder.newBuilder()
                     .build(isGetRangeInputTypeCacheLoader);
 
     public static boolean isGetRangeInputType(TransferObjectType transferObjectType) {
         try {
-            return iisGetRangeInputTypeLoadingCache.get(transferObjectType);
+            return isGetRangeInputTypeLoadingCache.get(transferObjectType);
         } catch (ExecutionException e) {
             throw new RuntimeException(e);
         }

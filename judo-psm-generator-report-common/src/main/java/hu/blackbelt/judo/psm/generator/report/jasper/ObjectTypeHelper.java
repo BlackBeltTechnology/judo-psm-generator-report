@@ -20,18 +20,20 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  * #L%
  */
 
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
-import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.*;
 
 import java.util.*;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.report.jasper.AttributeHelper.*;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.namedElementReportPackageName;
 import static hu.blackbelt.judo.psm.generator.report.jasper.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.RelationHelper.*;
 
@@ -60,7 +62,27 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.isQueryCustomizer();
     }
 
+
+    private static CacheLoader<TransferObjectType, Boolean> isMetadataTypeCacheLoader = new CacheLoader<>() {
+        @Override
+        public Boolean load(TransferObjectType key) {
+            return isMetadataTypeForCache(key);
+        }
+    };
+
+    private static LoadingCache<TransferObjectType, Boolean> isMetadataTypeLoadingCache =
+            CacheBuilder.newBuilder()
+                    .build(isMetadataTypeCacheLoader);
+
     public static boolean isMetadataType(TransferObjectType transferObjectType) {
+        try {
+            return isMetadataTypeLoadingCache.get(transferObjectType);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static boolean isMetadataTypeForCache(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceTransferOperation()
@@ -73,7 +95,26 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 );
     }
 
+    private static CacheLoader<TransferObjectType, Boolean> isGetRangeInputTypeCacheLoader = new CacheLoader<>() {
+        @Override
+        public Boolean load(TransferObjectType key) {
+            return isGetRangeInputTypeForCache(key);
+        }
+    };
+
+    private static LoadingCache<TransferObjectType, Boolean> isGetRangeInputTypeLoadingCache =
+            CacheBuilder.newBuilder()
+                    .build(isGetRangeInputTypeCacheLoader);
+
     public static boolean isGetRangeInputType(TransferObjectType transferObjectType) {
+        try {
+            return isGetRangeInputTypeLoadingCache.get(transferObjectType);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static boolean isGetRangeInputTypeForCache(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceTransferOperation()
@@ -85,14 +126,51 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 );
     }
 
+    private static CacheLoader<TransferObjectType, EntityType> getEntityCacheLoader = new CacheLoader<>() {
+        @Override
+        public EntityType load(TransferObjectType key) {
+            return getEntityForCache(key);
+        }
+    };
+
+    private static LoadingCache<TransferObjectType, EntityType> getEntityLoadingCache =
+            CacheBuilder.newBuilder()
+                    .build(getEntityCacheLoader);
+
     public static EntityType getEntity(TransferObjectType transferObjectType) {
+        try {
+            return getEntityLoadingCache.get(transferObjectType);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private static EntityType getEntityForCache(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model).getStreamOfPsmDataEntityType()
                 .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Entity representation not found: " + transferObjectType.getName()));
     }
 
+    private static CacheLoader<TransferObjectType, Boolean> isEntityCacheLoader = new CacheLoader<>() {
+        @Override
+        public Boolean load(TransferObjectType key) {
+            return isEntityForCache(key);
+        }
+    };
+
+    private static LoadingCache<TransferObjectType, Boolean> isEntityLoadingCache =
+            CacheBuilder.newBuilder()
+                    .build(isEntityCacheLoader);
+
     public static boolean isEntity(TransferObjectType transferObjectType) {
+        try {
+            return isEntityLoadingCache.get(transferObjectType);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static boolean isEntityForCache(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model).getStreamOfPsmDataEntityType()
                 .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst().isPresent();

@@ -21,6 +21,9 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  */
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
@@ -28,10 +31,14 @@ import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
+import lombok.Builder;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import org.eclipse.emf.ecore.ENamedElement;
 
 import javax.swing.*;
 import java.util.*;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
@@ -56,7 +63,39 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
         }
     }
 
+    @Builder
+    @EqualsAndHashCode
+    @Getter
+    private static final class FqNameKey {
+        private Namespace namespace;
+        private String separator;
+        @Builder.Default
+        private Boolean safeName = false;
+    }
+
+    private static CacheLoader<FqNameKey, String> fqNameKeyStringCacheLoader = new CacheLoader<>() {
+        @Override
+        public String load(FqNameKey key) {
+            return fqNameForCache(key.getNamespace(), key.getSeparator(), key.getSafeName());
+        }
+    };
+
+    private static LoadingCache<FqNameKey, String> fqNameKeyStringLoadingCache =
+            CacheBuilder.newBuilder()
+                    .build(fqNameKeyStringCacheLoader);
     public static String fqName(final Namespace namespace, String separator, boolean safeName) {
+        try {
+            return fqNameKeyStringLoadingCache.get(FqNameKey.builder()
+                    .namespace(namespace)
+                    .separator(separator)
+                    .safeName(safeName)
+                    .build());
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static String fqNameForCache(final Namespace namespace, String separator, boolean safeName) {
         if (namespace instanceof Model) {
             if (safeName) {
                 return safeName(namespace.getName().toLowerCase());

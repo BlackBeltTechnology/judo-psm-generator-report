@@ -29,21 +29,37 @@ templates:
    templateName: java/report/dataSource.java.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
+   templateContext:
+     - name: transfer
+       expression: "#self"
 
  - name: DataSourceProvider.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataSourceProvider.java'"
    templateName: java/report/dataSourceProvider.java.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
+   templateContext:
+     - name: transfer
+       expression: "#self"
 
  - name: DataFactory.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataFactory.java'"
    templateName: java/report/dataFactory.java.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
+   templateContext:
+     - name: transfer
+       expression: "#self"
 
  - name: Report.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'Report.java'"
    templateName: java/report/report.java.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
+   templateContext:
+     - name: transfer
+       expression: "#self"

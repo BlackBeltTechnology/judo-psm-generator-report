@@ -57,6 +57,12 @@ public class JavaReportHelper extends StaticMethodValueResolver {
                 : StoredVariableHelper.getReportPrefixLocal() + ".");
     }
 
+    public static String reportFqNameFilter() {
+        return (StoredVariableHelper.getReportFqNameFilterLocal() == null
+                ? ""
+                : StoredVariableHelper.getReportFqNameFilterLocal());
+    }
+
     public static String namedElementReportPackageName(NamedElement namedElement) {
         return reportPackageName() + namedElementPackageName(namedElement);
     }

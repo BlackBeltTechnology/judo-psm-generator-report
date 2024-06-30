@@ -119,6 +119,7 @@
                             <debugPrint>true</debugPrint>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <reportPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.report</reportPrefix>
+                            <!-- <reportFqNameFilter>SalesModel2::.*</reportFqNameFilter> -->
                         </templateParameters>
                     </configuration>
                     <dependencies>

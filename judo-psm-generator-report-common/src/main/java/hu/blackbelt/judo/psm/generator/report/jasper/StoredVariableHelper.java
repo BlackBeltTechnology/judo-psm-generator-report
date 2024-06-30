@@ -47,4 +47,10 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
     public static synchronized String getReportPrefixLocal() {
         return (String) ThreadLocalContextHolder.getVariable("reportPrefix");
     }
+
+    public static synchronized String getReportFqNameFilterLocal() {
+        return (String) ThreadLocalContextHolder.getVariable("reportFqNameFilter");
+    }
+
+
 }

@@ -30,18 +30,21 @@ import hu.blackbelt.judo.meta.psm.service.*;
 import hu.blackbelt.judo.meta.psm.support.PsmModelResourceSupport;
 import hu.blackbelt.judo.meta.psm.type.*;
 import org.eclipse.emf.ecore.EObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.*;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.namedElementReportParentPath;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.reportPackageName;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.ObjectTypeHelper.*;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
+    public static final Logger log = LoggerFactory.getLogger(StaticMethodValueResolver.class);
 
     public synchronized static PsmModelResourceSupport modelWrapper(Model model) {
         PsmModelResourceSupport modelWrapper = PsmModelResourceSupport.psmModelResourceSupportBuilder()
@@ -72,6 +75,26 @@ public class ModelHelper extends StaticMethodValueResolver {
     public static String modelReportParentPath(Model namedElement) {
         return reportPackageName().replaceAll("\\.", "/" ) +
                 '/' + safeNamedElementOriginalNameWithSeparator(namedElement, "/");
+    }
+
+    public static boolean isMatchWithFilter(TransferObjectType transferObjectType) {
+        if (transferObjectType == null) {
+            throw new IllegalArgumentException("Transfer object is not defined!");
+        }
+        Optional<Pattern> pattern = Optional.empty();
+        if (reportFqNameFilter() != null && !"".equals(reportFqNameFilter())) {
+            pattern = Optional.of(Pattern.compile(reportFqNameFilter()));
+        }
+        Optional<Pattern> finalPattern = pattern;
+        String toTest = fqName(transferObjectType.getNamespace(),
+                "::", false) + "::" + transferObjectType.getName();
+        boolean match = finalPattern.isEmpty() || finalPattern.get()
+                .matcher(toTest).find();
+
+        log.debug("Test match: " + toTest  + " Match: " + match + " Regex: " +
+                Optional.ofNullable(reportFqNameFilter()).orElse(""));
+
+        return match;
     }
 
     public static List<TransferObjectType> allReportTransferObjectType(Model model) {

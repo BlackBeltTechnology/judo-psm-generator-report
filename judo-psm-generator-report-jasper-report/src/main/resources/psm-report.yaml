@@ -12,15 +12,18 @@ templates:
    templateName: jasper/data-adapter.jrdax.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: MasterReport.jrxml
    pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'Master.jrxml'"
    templateName: jasper/master-report.jrxml.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: SubReport.jrxml
    pathExpression: "'/resources/report/' + #namedElementJasperParentPath(#self) + '/' + #className(#self) + 'Sub.jrxml'"
    templateName: jasper/sub-report.jrxml.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"

@@ -30,9 +30,6 @@ templates:
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
    conditionExpression: "#isMatchWithFilter(#self)"
-   templateContext:
-     - name: transfer
-       expression: "#self"
 
  - name: DataSourceProvider.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataSourceProvider.java'"
@@ -40,9 +37,6 @@ templates:
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
    conditionExpression: "#isMatchWithFilter(#self)"
-   templateContext:
-     - name: transfer
-       expression: "#self"
 
  - name: DataFactory.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'DataFactory.java'"
@@ -50,9 +44,6 @@ templates:
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
    conditionExpression: "#isMatchWithFilter(#self)"
-   templateContext:
-     - name: transfer
-       expression: "#self"
 
  - name: Report.java
    pathExpression: "'/java/' + #namedElementReportParentPath(#self) + '/' + #className(#self) + 'Report.java'"
@@ -60,6 +51,3 @@ templates:
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
    conditionExpression: "#isMatchWithFilter(#self)"
-   templateContext:
-     - name: transfer
-       expression: "#self"

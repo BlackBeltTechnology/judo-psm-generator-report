@@ -32,7 +32,7 @@ public class AbstractDataSource<T> implements JRDataSource {
 		if (o == null) {
 			if (!currentFields.keySet().contains(jrField.getName())) {
 				if (jrField.getValueClass().isAssignableFrom(String.class)) {
-					return "1 Unknown: " + jrField.getName() + " " + ImmutableMap.copyOf(currentFields.entrySet());
+					return "1 Unknown: " + jrField.getName() + " " + ImmutableMap.copyOf(currentFields.entrySet().stream().filter(e -> e.getKey() != null && e.getValue() != null).toList());
 				}
 			}
 			return null;

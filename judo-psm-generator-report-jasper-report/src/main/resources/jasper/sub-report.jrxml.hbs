@@ -7,7 +7,6 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="__identifier" class="java.util.UUID"/>
-	<!-- Attributes -->
 	{{# each self.allReportAttributes as | attribute | }}
 	<field name="{{ attribute.name }}" class="{{{ attributeTargetBareTypeDefinition attribute }}}"/>
 	{{/ each }}

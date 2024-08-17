@@ -495,34 +495,6 @@
                     </execution>
 
                     <execution>
-                        <id>execute-psm-test-model-from-artifact-DebateTest</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                        <configuration>
-                            <psm>
-                                ${basedir}/src/test/resources/model/DebateTest-psm.model
-                            </psm>
-                            <destination>${basedir}/target/generated-sources/psm/report/DebateTest</destination>
-                        </configuration>
-                    </execution>
-
-                    <execution>
-                        <id>execute-psm-test-model-from-artifact-OperationParametersTest</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                        <configuration>
-                            <psm>
-                                ${basedir}/src/test/resources/model/OperationParametersTest-psm.model
-                            </psm>
-                            <destination>${basedir}/target/generated-sources/psm/report/OperationParametersTest</destination>
-                        </configuration>
-                    </execution>
-
-                    <execution>
                         <id>execute-psm-test-model-from-artifact-RelationTest</id>
                         <phase>generate-sources</phase>
                         <goals>
@@ -573,22 +545,18 @@
                                 <source>${basedir}/target/generated-sources/psm/report/TestTransferObjectConstructor/java</source>
                                 <source>${basedir}/target/generated-sources/psm/report/ActionGroupTest/java</source>
                                 <source>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/java</source>
-                                <source>${basedir}/target/generated-sources/psm/report/OperationParametersTest/java</source>
-                                <source>${basedir}/target/generated-sources/psm/report/DebateTest/java</source>
                                 <source>${basedir}/target/generated-sources/psm/report/RelationTest/java</source>
                             </sources>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
-            
+
             <plugin>
                 <groupId>com.pro-crafting.tools</groupId>
                 <artifactId>jasperreports-plugin</artifactId>
                 <version>3.5.1</version>
                 <executions>
-
-
                     <execution>
                         <id>compile-report-AbstractModel</id>
                         <phase>compile</phase>
@@ -817,28 +785,6 @@
                         </goals>
                         <configuration>
                             <sourceDirectory>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/resources/report</sourceDirectory>
-                        </configuration>
-                    </execution>
-
-                    <execution>
-                        <id>compile-report-OperationParametersTest</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>jasper</goal>
-                        </goals>
-                        <configuration>
-                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/OperationParametersTest/resources/report</sourceDirectory>
-                        </configuration>
-                    </execution>
-
-                    <execution>
-                        <id>compile-report-DebateTest</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>jasper</goal>
-                        </goals>
-                        <configuration>
-                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/DebateTest/resources/report</sourceDirectory>
                         </configuration>
                     </execution>
 

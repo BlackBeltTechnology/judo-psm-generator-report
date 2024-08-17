@@ -54,10 +54,6 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getActorType() != null;
     }
 
-    public static boolean isOptional(TransferObjectType transferObjectType) {
-        return transferObjectType.isOptional();
-    }
-
     public static boolean isQueryCustomizer(TransferObjectType transferObjectType) {
         return transferObjectType.isQueryCustomizer();
     }

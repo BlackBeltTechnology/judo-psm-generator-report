@@ -571,11 +571,11 @@
                                 <source>${basedir}/target/generated-sources/psm/report/TernaryTest/java</source>
                                 <source>${basedir}/target/generated-sources/psm/report/Northwind-Esm/java</source>
                                 <source>${basedir}/target/generated-sources/psm/report/TestTransferObjectConstructor/java</source>
-<!--                                <source>${basedir}/target/generated-sources/psm/report/ActionGroupTest/java</source>-->
-<!--                                <source>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/java</source>-->
-<!--                                <source>${basedir}/target/generated-sources/psm/report/DebateTest/java</source>-->
-<!--                                <source>${basedir}/target/generated-sources/psm/report/OperationParametersTest/java</source>-->
-<!--                                <source>${basedir}/target/generated-sources/psm/report/RelationTest/java</source>-->
+                                <source>${basedir}/target/generated-sources/psm/report/ActionGroupTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/DebateTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/OperationParametersTest/java</source>
+                                <source>${basedir}/target/generated-sources/psm/report/RelationTest/java</source>
                             </sources>
                         </configuration>
                     </execution>
@@ -796,60 +796,60 @@
                         </configuration>
                     </execution>
 
-<!--                    <execution>-->
-<!--                        <id>compile-report-ActionGroupTest</id>-->
-<!--                        <phase>compile</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>jasper</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/ActionGroupTest/resources/report</sourceDirectory>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
+                    <execution>
+                        <id>compile-report-ActionGroupTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/ActionGroupTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
 
-<!--                    <execution>-->
-<!--                        <id>compile-report-CRUDActionsTest</id>-->
-<!--                        <phase>compile</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>jasper</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/resources/report</sourceDirectory>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
-<!--                    -->
-<!--                    <execution>-->
-<!--                        <id>compile-report-DebateTest</id>-->
-<!--                        <phase>compile</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>jasper</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/DebateTest/resources/report</sourceDirectory>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
+                    <execution>
+                        <id>compile-report-CRUDActionsTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/CRUDActionsTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
 
-<!--                    <execution>-->
-<!--                        <id>compile-report-OperationParametersTest</id>-->
-<!--                        <phase>compile</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>jasper</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/OperationParametersTest/resources/report</sourceDirectory>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
-<!--                    -->
-<!--                    <execution>-->
-<!--                        <id>compile-report-RelationTest</id>-->
-<!--                        <phase>compile</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>jasper</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/RelationTest/resources/report</sourceDirectory>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
+                    <execution>
+                        <id>compile-report-DebateTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/DebateTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-OperationParametersTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/OperationParametersTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>compile-report-RelationTest</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jasper</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>${basedir}/target/generated-sources/psm/report/RelationTest/resources/report</sourceDirectory>
+                        </configuration>
+                    </execution>
 
                 </executions>
             </plugin>

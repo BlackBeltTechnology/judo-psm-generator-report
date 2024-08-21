@@ -99,7 +99,6 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectType> allReportTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(o -> !o.isOptional())
                 .filter(o -> !o.isAccessPoint())
                 .filter(o -> !o.isQueryCustomizer())
                 .filter(o -> !isParameterTransferObject(o))

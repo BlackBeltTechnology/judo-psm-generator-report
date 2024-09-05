@@ -33,27 +33,32 @@ templates:
    templateName: jasper/localization.properties.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: Localization_hu.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_hu.properties'"
    templateName: jasper/localization.properties.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: Localization_en.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_en.properties'"
    templateName: jasper/localization.properties.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: Localization_en_US.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_en_US.properties'"
    templateName: jasper/localization.properties.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"
 
  - name: Localization_de.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_de.properties'"
    templateName: jasper/localization.properties.hbs
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
+   conditionExpression: "#isMatchWithFilter(#self)"

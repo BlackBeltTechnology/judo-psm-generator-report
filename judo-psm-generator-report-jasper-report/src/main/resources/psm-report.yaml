@@ -27,3 +27,35 @@ templates:
    factoryExpression: "#allReportTransferObjectType(#model)"
    actorTypeBased: false
    conditionExpression: "#isMatchWithFilter(#self)"
+
+ - name: Localization.properties
+   pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization.properties'"
+   templateName: jasper/localization.properties.hbs
+   actorTypeBased: false
+   conditionExpression: "#shouldGenerateLocalizationProperties()"
+
+ - name: Localization_hu.properties
+   pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_hu.properties'"
+   templateName: jasper/localization.properties.hbs
+   actorTypeBased: false
+   conditionExpression: "#shouldGenerateLocalizationProperties()"
+
+ - name: Localization_en.properties
+   pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_en.properties'"
+   templateName: jasper/localization.properties.hbs
+   actorTypeBased: false
+   conditionExpression: "#shouldGenerateLocalizationProperties()"
+
+ - name: Localization_de.properties
+   pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_de.properties'"
+   templateName: jasper/localization.properties.hbs
+   actorTypeBased: false
+   conditionExpression: "#shouldGenerateLocalizationProperties()"
+
+# TODO: support generator parameters in factory expression context
+#  - name: Localization_locale.properties
+#    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_' + #self + '.properties'"
+#    templateName: jasper/localization.properties.hbs
+#    factoryExpression: "#getReportLocalizationLocales()"
+#    actorTypeBased: false
+#    conditionExpression: "#shouldGenerateLocalizationProperties()"

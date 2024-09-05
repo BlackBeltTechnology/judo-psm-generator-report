@@ -7,12 +7,15 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import {{ modelReportPackageName model }}.utils.ReportUtil;
 import {{ namedElementApiPackageName self }}.{{ dtoName self }};
 
 public class {{ dtoName self }}Report {
+
+    public static final String REPORT_LOCALE = "REPORT_LOCALE";
 
     public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, File file) {
         generate{{ dtoName self }}Report(outputType, dto, file, Map.of());
@@ -32,6 +35,10 @@ public class {{ dtoName self }}Report {
 
     public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, OutputStream output, Map<String, Object> additionalParameters) {
         Map<String, Object> parameters = new HashMap<>(additionalParameters);
+
+        if (!parameters.containsKey(REPORT_LOCALE)) {
+            parameters.put(REPORT_LOCALE, Locale.getDefault());
+        }
 
 {{# each self.allEmbeddedRelation as | relation | }}
     {{# if relation.isCollectionRelation }}

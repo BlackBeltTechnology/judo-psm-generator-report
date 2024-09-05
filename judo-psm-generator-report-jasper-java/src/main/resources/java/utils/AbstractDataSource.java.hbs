@@ -25,7 +25,7 @@ public class AbstractDataSource<T> implements JRDataSource {
 
 	private Iterator<T> iterator;
 	private Map<String, Object> currentFields;
-	
+
 	@Override
 	public Object getFieldValue(JRField jrField) throws JRException {
 		Object o = currentFields.get(jrField.getName());
@@ -50,14 +50,14 @@ public class AbstractDataSource<T> implements JRDataSource {
 			if (o instanceof Map) {
 				currentFields = (Map) o;
 			} else if (o instanceof MapHolder) {
-				currentFields = ((MapHolder) o).adaptTo(Map.class);				
+				currentFields = ((MapHolder) o).adaptTo(Map.class);
 			}
 			return true;
 		} else {
 			return false;
-		}		
+		}
 	}
-	
+
 	public Iterator<T> getIterator() {
 		if (iterator == null) {
 			iterator = beans.iterator();

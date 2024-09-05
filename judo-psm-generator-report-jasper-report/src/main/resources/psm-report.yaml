@@ -56,6 +56,6 @@ templates:
 #  - name: Localization_locale.properties
 #    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_' + #self + '.properties'"
 #    templateName: jasper/localization.properties.hbs
-#    factoryExpression: "#getReportLocalizationLocales()"
+#    factoryExpression: "#getLocales()"
 #    actorTypeBased: false
 #    conditionExpression: "#shouldGenerateLocalizationProperties()"

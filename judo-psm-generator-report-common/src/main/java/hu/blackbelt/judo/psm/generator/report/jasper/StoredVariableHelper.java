@@ -60,7 +60,7 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return value instanceof String locales && !locales.isBlank();
     }
 
-    public static synchronized List<String> getReportLocalizationLocales() {
+    public static synchronized List<String> getLocales() {
         Object value = ThreadLocalContextHolder.getVariable("locales");
         if (value instanceof String locales && !locales.isBlank()) {
             if (!locales.matches("[a-z]+(_[A-Z]*)?(,[a-z]+(_[A-Z]*)?)*")) {

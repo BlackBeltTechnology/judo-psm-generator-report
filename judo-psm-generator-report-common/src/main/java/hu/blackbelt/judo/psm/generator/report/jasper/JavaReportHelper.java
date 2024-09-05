@@ -20,35 +20,26 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  * #L%
  */
 
-import java.util.List;
-import java.util.Optional;
-
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import hu.blackbelt.judo.dispatcher.api.FileType;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
-import hu.blackbelt.judo.meta.psm.namespace.Annotation;
-import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
-import hu.blackbelt.judo.meta.psm.type.BinaryType;
-import hu.blackbelt.judo.meta.psm.type.BooleanType;
-import hu.blackbelt.judo.meta.psm.type.DateType;
-import hu.blackbelt.judo.meta.psm.type.EnumerationType;
-import hu.blackbelt.judo.meta.psm.type.NumericType;
-import hu.blackbelt.judo.meta.psm.type.PasswordType;
-import hu.blackbelt.judo.meta.psm.type.Primitive;
-import hu.blackbelt.judo.meta.psm.type.StringType;
-import hu.blackbelt.judo.meta.psm.type.TimeType;
-import hu.blackbelt.judo.meta.psm.type.TimestampType;
+import hu.blackbelt.judo.meta.psm.type.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.report.jasper.AttributeHelper.isOptionalAttribute;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.namedElementApiPackageName;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.namedElementPackageName;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.namedElementParentPath;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.safeName;
-import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.safeNamedElementOriginalNameForClassNames;
+import static hu.blackbelt.judo.psm.generator.report.jasper.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.report.jasper.UUIDType5.NAMESPACE_URL;
 
 @TemplateHelper

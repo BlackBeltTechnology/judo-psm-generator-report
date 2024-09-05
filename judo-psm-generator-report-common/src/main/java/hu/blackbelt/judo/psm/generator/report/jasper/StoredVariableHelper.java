@@ -55,14 +55,14 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return (String) ThreadLocalContextHolder.getVariable("reportFqNameFilter");
     }
 
-    public static synchronized Boolean shouldGenerateLocalizationProperties() {
-        String locales = String.valueOf(ThreadLocalContextHolder.getVariable("locales"));
-        return locales != null && !locales.isBlank();
+    public static synchronized boolean shouldGenerateLocalizationProperties() {
+        Object value = ThreadLocalContextHolder.getVariable("locales");
+        return value instanceof String locales && !locales.isBlank();
     }
 
-    public static synchronized List<String> getLocales() {
-        String locales = String.valueOf(ThreadLocalContextHolder.getVariable("locales"));
-        if (locales != null && !locales.isBlank()) {
+    public static synchronized List<String> getReportLocalizationLocales() {
+        Object value = ThreadLocalContextHolder.getVariable("locales");
+        if (value instanceof String locales && !locales.isBlank()) {
             if (!locales.matches("[a-z]+(_[A-Z]*)?(,[a-z]+(_[A-Z]*)?)*")) {
                 throw new IllegalArgumentException("Invalid locales parameter: " + locales);
             }

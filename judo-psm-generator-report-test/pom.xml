@@ -120,6 +120,7 @@
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <reportPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.report</reportPrefix>
                             <!-- <reportFqNameFilter>SalesModel2::.*</reportFqNameFilter> -->
+                            <!-- <locales>en,hu,de</locales> -->
                         </templateParameters>
                     </configuration>
                     <dependencies>

@@ -31,13 +31,12 @@ templates:
  - name: Localization.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization.properties'"
    templateName: jasper/localization.properties.hbs
-   factoryExpression: "#getLocales()"
    actorTypeBased: false
    conditionExpression: "#shouldGenerateLocalizationProperties()"
  
  - name: Localization_locale.properties
    pathExpression: "'/resources/' + #namedElementOriginalName(#model) + 'Localization_' + #self + '.properties'"
    templateName: jasper/localization.properties.hbs
-   factoryExpression: "#getLocales()"
+   factoryExpression: "#getReportLocalizationLocales()"
    actorTypeBased: false
    conditionExpression: "#shouldGenerateLocalizationProperties()"

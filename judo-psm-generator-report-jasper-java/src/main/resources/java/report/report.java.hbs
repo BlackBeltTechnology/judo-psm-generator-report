@@ -14,23 +14,23 @@ import {{ namedElementApiPackageName self }}.{{ dtoName self }};
 
 public class {{ dtoName self }}Report {
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, File file) {
-        generate{{ dtoName self }}Report(outpuType, dto, file, Map.of());
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, File file) {
+        generate{{ dtoName self }}Report(outputType, dto, file, Map.of());
     }
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, File file, Map<String, Object> additionalParameters) {
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, File file, Map<String, Object> additionalParameters) {
         try (OutputStream stream = new FileOutputStream(file)) {
-            generate{{ dtoName self }}Report(outpuType, dto, stream, additionalParameters);
+            generate{{ dtoName self }}Report(outputType, dto, stream, additionalParameters);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, OutputStream output) {
-        generate{{ dtoName self }}Report(outpuType, dto, output, Map.of());
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, OutputStream output) {
+        generate{{ dtoName self }}Report(outputType, dto, output, Map.of());
     }
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, OutputStream output, Map<String, Object> additionalParameters) {
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, OutputStream output, Map<String, Object> additionalParameters) {
         Map<String, Object> parameters = new HashMap<>(additionalParameters);
 
 {{# each self.allEmbeddedRelation as | relation | }}
@@ -40,6 +40,6 @@ public class {{ dtoName self }}Report {
     {{/ if }}
 {{/ each }}
 
-        ReportUtil.generateReport(outpuType, new {{ dtoName self }}DataSource(dto), {{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath self }}", "{{ dtoName self }}Master", parameters, output);
+        ReportUtil.generateReport(outputType, new {{ dtoName self }}DataSource(dto), {{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath self }}", "{{ dtoName self }}Master", parameters, output);
     }
 }

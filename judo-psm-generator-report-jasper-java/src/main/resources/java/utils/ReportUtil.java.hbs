@@ -40,7 +40,7 @@ public class ReportUtil {
 
     private static final Logger log = LoggerFactory.getLogger(ReportUtil.class);
 
-    public enum OutpuType {
+    public enum OutputType {
         PDF, XLSX, CSV, HTML
     }
 
@@ -200,16 +200,16 @@ public class ReportUtil {
         }
     }
 
-    public static void generateReport(OutpuType outpuType, JRDataSource ds, Class clazz, String pathInJar,
+    public static void generateReport(OutputType outputType, JRDataSource ds, Class clazz, String pathInJar,
                                       String name, Map<String, Object> parameters, OutputStream output) {
         JasperPrint jasperPrint = fillReport(ds, clazz, pathInJar, name, parameters);
-        if (outpuType == OutpuType.PDF) {
+        if (outputType == OutputType.PDF) {
             exportPdf(jasperPrint, output);
-        } else if (outpuType == OutpuType.XLSX) {
+        } else if (outputType == OutputType.XLSX) {
             exportXlsx(jasperPrint, output);
-        } else if (outpuType == OutpuType.CSV) {
+        } else if (outputType == OutputType.CSV) {
             exportCsv(jasperPrint, output);
-        } else if (outpuType == OutpuType.HTML) {
+        } else if (outputType == OutputType.HTML) {
             exportHtml(jasperPrint, output);
         }
     }

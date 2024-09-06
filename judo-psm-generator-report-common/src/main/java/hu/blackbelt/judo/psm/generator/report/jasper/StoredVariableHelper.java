@@ -60,16 +60,4 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return value instanceof String locales && !locales.isBlank();
     }
 
-    public static synchronized List<String> getLocales() {
-        Object value = ThreadLocalContextHolder.getVariable("locales");
-        if (value instanceof String locales && !locales.isBlank()) {
-            String localeRegex = "[a-z]+(_[A-Z]*)?";
-            if (!locales.matches(localeRegex + "(," + localeRegex + ")*")) {
-                throw new IllegalArgumentException("Invalid locales parameter: '%s'".formatted(locales));
-            }
-            return Arrays.asList(locales.split(","));
-        }
-        return Collections.emptyList();
-    }
-
 }

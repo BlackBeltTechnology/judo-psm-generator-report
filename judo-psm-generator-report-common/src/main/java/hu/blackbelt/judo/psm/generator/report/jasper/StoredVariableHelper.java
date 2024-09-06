@@ -20,12 +20,15 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  * #L%
  */
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
 import hu.blackbelt.judo.generator.commons.annotations.ContextAccessor;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
-
-import java.util.Map;
 
 /**
  * The handlebars context inaccessible in helpers / value resolvers
@@ -52,5 +55,21 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return (String) ThreadLocalContextHolder.getVariable("reportFqNameFilter");
     }
 
+    public static synchronized boolean shouldGenerateLocalizationProperties() {
+        Object value = ThreadLocalContextHolder.getVariable("locales");
+        return value instanceof String locales && !locales.isBlank();
+    }
+
+    public static synchronized List<String> getLocales() {
+        Object value = ThreadLocalContextHolder.getVariable("locales");
+        if (value instanceof String locales && !locales.isBlank()) {
+            String localeRegex = "[a-z]+(_[A-Z]*)?";
+            if (!locales.matches(localeRegex + "(," + localeRegex + ")*")) {
+                throw new IllegalArgumentException("Invalid locales parameter: '%s'".formatted(locales));
+            }
+            return Arrays.asList(locales.split(","));
+        }
+        return Collections.emptyList();
+    }
 
 }

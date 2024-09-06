@@ -91,7 +91,7 @@ public class ModelHelper extends StaticMethodValueResolver {
         boolean match = finalPattern.isEmpty() || finalPattern.get()
                 .matcher(toTest).find();
 
-        log.debug("Test match: " + toTest  + " Match: " + match + " Regex: " +
+        log.debug("Test match: " + toTest + " Match: " + match + " Regex: " +
                 Optional.ofNullable(reportFqNameFilter()).orElse(""));
 
         return match;

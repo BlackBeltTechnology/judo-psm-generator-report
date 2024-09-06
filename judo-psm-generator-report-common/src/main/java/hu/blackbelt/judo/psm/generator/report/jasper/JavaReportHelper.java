@@ -117,11 +117,11 @@ public class JavaReportHelper extends StaticMethodValueResolver {
             NumericType numericType = (NumericType) dataType;
             if (numericType.isInteger()) {
                 if (numericType.getPrecision() <= 9 && numericType.getPrecision() > 0) {
-                    return  "java.lang.Integer";
+                    return "java.lang.Integer";
                 } else if (numericType.getPrecision() <= 19 && numericType.getPrecision() > 9) {
-                    return  "java.lang.Long";
+                    return "java.lang.Long";
                 } else {
-                    return  "java.math.BigDecimal";
+                    return "java.math.BigDecimal";
                 }
             } else if (numericType.isDecimal()) {
                 if (numericType.getPrecision() <= 7 && numericType.getPrecision() > 0 && numericType.getScale() <= 4) {
@@ -137,7 +137,7 @@ public class JavaReportHelper extends StaticMethodValueResolver {
             //return "java.lang.String";
         } else if (dataType instanceof MeasuredType) {
             if (dataType.isInteger()) {
-                return  "java.lang.Integer";
+                return "java.lang.Integer";
             } else if (dataType.isDecimal()) {
                 return "java.math.BigDecimal";
             }
@@ -164,11 +164,11 @@ public class JavaReportHelper extends StaticMethodValueResolver {
             NumericType numericType = (NumericType) dataType;
             if (numericType.isInteger()) {
                 if (numericType.getPrecision() <= 9 && numericType.getPrecision() > 0) {
-                    return  "PrimitiveFactory.intValue(1, 40)";
+                    return "PrimitiveFactory.intValue(1, 40)";
                 } else if (numericType.getPrecision() <= 19 && numericType.getPrecision() > 9) {
-                    return  "PrimitiveFactory.longValue(1, 40)";
+                    return "PrimitiveFactory.longValue(1, 40)";
                 } else {
-                    return  "PrimitiveFactory.bigDecimalValue(1, 40)";
+                    return "PrimitiveFactory.bigDecimalValue(1, 40)";
                 }
             } else if (numericType.isDecimal()) {
                 if (numericType.getPrecision() <= 7 && numericType.getPrecision() > 0 && numericType.getScale() <= 4) {
@@ -185,7 +185,7 @@ public class JavaReportHelper extends StaticMethodValueResolver {
                     ".get(PrimitiveFactory.intValue(0, " + enumFqName((EnumerationType) dataType) + ".values().length - 1)))";
         } else if (dataType instanceof MeasuredType) {
             if (dataType.isInteger()) {
-                return  "PrimitiveFactory.intValue(1, 40)";
+                return "PrimitiveFactory.intValue(1, 40)";
             } else if (dataType.isDecimal()) {
                 return "PrimitiveFactory.bigDecimalValue(1, 40)";
             }

@@ -43,3 +43,4 @@ judo-platform-itest/itests/reports
 venv
 .release
 /**/.flattened-pom.xml
+.vscode

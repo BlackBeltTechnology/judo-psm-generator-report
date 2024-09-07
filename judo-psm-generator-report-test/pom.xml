@@ -120,7 +120,7 @@
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <reportPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.report</reportPrefix>
                             <!-- <reportFqNameFilter>SalesModel2::.*</reportFqNameFilter> -->
-                            <!-- <locales>en,hu,de</locales> -->
+                            <!-- <locales>hu,en,de</locales> --> <!-- Comment can be removed to test generated localizations but tests will fail (for now) -->
                         </templateParameters>
                     </configuration>
                     <dependencies>

@@ -42,11 +42,21 @@ public class {{ dtoName self }}Report {
 
 {{# each self.allEmbeddedRelation as | relation | }}
     {{# if relation.isCollectionRelation }}
-        parameters.put("{{ relation.name }}SubReportPath", ReportUtil.getPrefixedPath({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}/"));
-        ReportUtil.getReport({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}", "{{ dtoName relation.target }}Sub");
+        parameters.put("{{ relation.name }}SubReportPath",
+                       ReportUtil.getPrefixedPath({{ dtoName self }}Report.class,
+                       "/report/{{ namedElementJasperParentPath relation.target }}/"));
+        ReportUtil.getReport({{ dtoName self }}Report.class,
+                             "/report/{{ namedElementJasperParentPath relation.target }}",
+                             "{{ dtoName relation.target }}Sub");
     {{/ if }}
 {{/ each }}
 
-        ReportUtil.generateReport(outputType, new {{ dtoName self }}DataSource(dto), {{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath self }}", "{{ dtoName self }}Master", parameters, output);
+        ReportUtil.generateReport(outputType,
+                                  new {{ dtoName self }}DataSource(dto),
+                                  {{ dtoName self }}Report.class,
+                                  "/report/{{ namedElementJasperParentPath self }}",
+                                  "{{ dtoName self }}Master",
+                                  parameters,
+                                  output);
     }
 }

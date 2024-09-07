@@ -65,6 +65,8 @@ It can be used as:
 ----
 
 This example generates a complete project setup into `target/classes` directory.
-In a project this generation can be placed in the model project as a profile.
+In a project this generation can be placed in the model project as a
+profile.
 
-The `judo-psm-archetype-maven-plugin` documentation is placed inside the plugin documentation itself. https://github.com/BlackBeltTechnology/judo-psm-archetype
+The `judo-psm-archetype-maven-plugin` documentation is placed inside
+the plugin documentation itself. https://github.com/BlackBeltTechnology/judo-psm-archetype

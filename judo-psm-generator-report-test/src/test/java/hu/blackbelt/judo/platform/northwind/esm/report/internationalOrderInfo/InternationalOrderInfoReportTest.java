@@ -13,28 +13,28 @@ public class InternationalOrderInfoReportTest {
 
     @Test
     public void testInternationalOrderInfoPdf() {
-        generateInternationalOrderInfoReport(ReportUtil.OutpuType.PDF,
+        generateInternationalOrderInfoReport(ReportUtil.OutputType.PDF,
                 createInternationalOrderInfo(),
                 new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".pdf"));
     }
 
     @Test
     public void testInternationalOrderInfoHtml() {
-        generateInternationalOrderInfoReport(ReportUtil.OutpuType.HTML,
+        generateInternationalOrderInfoReport(ReportUtil.OutputType.HTML,
                 createInternationalOrderInfo(),
                 new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".html"));
     }
 
     @Test
     public void testInternationalOrderInfoCsv() {
-        generateInternationalOrderInfoReport(ReportUtil.OutpuType.CSV,
+        generateInternationalOrderInfoReport(ReportUtil.OutputType.CSV,
                 createInternationalOrderInfo(),
                 new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".csv"));
     }
 
     @Test
     public void testInternationalOrderInfoXlsx() {
-        generateInternationalOrderInfoReport(ReportUtil.OutpuType.XLSX,
+        generateInternationalOrderInfoReport(ReportUtil.OutputType.XLSX,
                 createInternationalOrderInfo(),
                 new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".xlsx"));
     }

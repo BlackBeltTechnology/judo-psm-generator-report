@@ -2,42 +2,51 @@
 
 package {{ namedElementReportPackageName self }};
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
 import {{ modelReportPackageName model }}.utils.ReportUtil;
 import {{ namedElementApiPackageName self }}.{{ dtoName self }};
 
-import java.io.*;
-import java.util.HashMap;
-import java.util.Map;
-
-
 public class {{ dtoName self }}Report {
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, File file) {
-        try (OutputStream stream = new FileOutputStream(file)) {
-            generate{{ dtoName self }}Report(outpuType, dto, stream);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        };
+    public static final String REPORT_LOCALE = "REPORT_LOCALE";
+
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, File file) {
+        generate{{ dtoName self }}Report(outputType, dto, file, Map.of());
     }
 
-    public static void generate{{ dtoName self }}Report(ReportUtil.OutpuType outpuType, {{ dtoName self }} dto, OutputStream output) {
-        Map<String, Object> parameters = new HashMap();
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, File file, Map<String, Object> additionalParameters) {
+        try (OutputStream stream = new FileOutputStream(file)) {
+            generate{{ dtoName self }}Report(outputType, dto, stream, additionalParameters);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, OutputStream output) {
+        generate{{ dtoName self }}Report(outputType, dto, output, Map.of());
+    }
+
+    public static void generate{{ dtoName self }}Report(ReportUtil.OutputType outputType, {{ dtoName self }} dto, OutputStream output, Map<String, Object> additionalParameters) {
+        Map<String, Object> parameters = new HashMap<>(additionalParameters);
+
+        if (!parameters.containsKey(REPORT_LOCALE)) {
+            parameters.put(REPORT_LOCALE, Locale.getDefault());
+        }
 
 {{# each self.allEmbeddedRelation as | relation | }}
     {{# if relation.isCollectionRelation }}
         parameters.put("{{ relation.name }}SubReportPath", ReportUtil.getPrefixedPath({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}/"));
-        ReportUtil.getReport({{ dtoName self }}Report.class,
-                "/report/{{ namedElementJasperParentPath relation.target }}",
-                "{{ dtoName relation.target }}Sub");
+        ReportUtil.getReport({{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath relation.target }}", "{{ dtoName relation.target }}Sub");
     {{/ if }}
 {{/ each }}
 
-        ReportUtil.generateReport(outpuType, new {{ dtoName self }}DataSource(dto),
-                {{ dtoName self }}Report.class,
-                "/report/{{ namedElementJasperParentPath self }}",
-                "{{ dtoName self }}Master",
-                parameters,
-                output);
+        ReportUtil.generateReport(outputType, new {{ dtoName self }}DataSource(dto), {{ dtoName self }}Report.class, "/report/{{ namedElementJasperParentPath self }}", "{{ dtoName self }}Master", parameters, output);
     }
 }

@@ -47,6 +47,8 @@ It can be used as:
                         <debugPrint>true</debugPrint>
                         <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                         <reportPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.report</reportPrefix>
+                        <!-- <reportFqNameFilter>TestModel::reports::.*</reportFqNameFilter> --> <!-- Optional parameter, Regex filter for generating reports only for transferobjects matching given fq name -->
+                        <!-- <locales>hu,de,en,en_US</locales> --> <!-- Optional parameter, if defined, localization properties will be generated and referenced in report files -->
                     </templateParameters>
                 </configuration>
                 <dependencies>
@@ -68,5 +70,3 @@ profile.
 
 The `judo-psm-archetype-maven-plugin` documentation is placed inside
 the plugin documentation itself. https://github.com/BlackBeltTechnology/judo-psm-archetype
-
-

@@ -52,5 +52,9 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return (String) ThreadLocalContextHolder.getVariable("reportFqNameFilter");
     }
 
+    public static synchronized boolean shouldGenerateLocalizationProperties() {
+        Object value = ThreadLocalContextHolder.getVariable("locales");
+        return value instanceof String locales && !locales.isBlank();
+    }
 
 }

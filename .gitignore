@@ -44,3 +44,7 @@ venv
 .release
 /**/.flattened-pom.xml
 .vscode
+.claude
+.gemini
+.opencode
+.agent

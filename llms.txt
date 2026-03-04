@@ -1,0 +1,43 @@
+# JUDO PSM Report Generator
+
+> Generates JasperReports-based reporting solutions (PDF, HTML, CSV, XLSX) from JUDO Platform Specific Model (PSM) models using Handlebars templates and a Maven-driven code generation pipeline.
+
+Key facts:
+- Java 21, Maven 3.9.4 multi-module project (4 modules)
+- Handlebars 4.1.2 template engine for code generation
+- JasperReports 6.20.5 with OpenPDF 1.3.30 for report rendering
+- Part of the JUDO model-driven application platform ecosystem
+- PSM metamodel navigation via `@TemplateHelper`-annotated helper classes
+- License: EPL-2.0
+
+## Docs
+
+- [README.md](README.md): Project overview, architecture diagrams, usage example, and build commands
+- [AGENTS.md](AGENTS.md): Developer guide with module details, technology stack, build commands, and coding conventions
+- [CONTRIBUTING.md](CONTRIBUTING.md): How to contribute, build, and submit PRs
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD pipeline and branching strategy details
+
+## Modules
+
+- [judo-psm-generator-report-common/pom.xml](judo-psm-generator-report-common/pom.xml): Shared Handlebars helper classes (`@TemplateHelper`) and fragment partials for PSM model navigation and naming
+- [judo-psm-generator-report-jasper-java/pom.xml](judo-psm-generator-report-jasper-java/pom.xml): Handlebars templates that generate Java report facades, data sources, data factories, and utility classes
+- [judo-psm-generator-report-jasper-report/pom.xml](judo-psm-generator-report-jasper-report/pom.xml): Handlebars templates that generate JRXML master/sub-reports, data adapter configs, and localization properties
+- [judo-psm-generator-report-test/pom.xml](judo-psm-generator-report-test/pom.xml): Integration tests running the full pipeline against 23+ PSM models and verifying output in all four formats
+
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-dao-api](../../runtime/judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
+- [judo-sdk-common](../../runtime/judo-sdk-common): runtime/judo-sdk-common
+- [judo-psm-generator-sdk-core](../judo-psm-generator-sdk-core): template/judo-psm-generator-sdk-core
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): Main CI build pipeline
+- [.github/workflows/release.yml](.github/workflows/release.yml): Manual release workflow
+- [.github/workflows/merge-pr-tagged.yml](.github/workflows/merge-pr-tagged.yml): Automated PR merging based on version tags
+- [.github/workflows/bump-version.yml](.github/workflows/bump-version.yml): Version bumping workflow
+- [.github/dependabot.yml](.github/dependabot.yml): Dependabot dependency update configuration
+- [pom.xml](pom.xml): Parent POM with dependency management and build profiles

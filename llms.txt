@@ -24,6 +24,15 @@ Key facts:
 - [judo-psm-generator-report-jasper-report/pom.xml](judo-psm-generator-report-jasper-report/pom.xml): Handlebars templates that generate JRXML master/sub-reports, data adapter configs, and localization properties
 - [judo-psm-generator-report-test/pom.xml](judo-psm-generator-report-test/pom.xml): Integration tests running the full pipeline against 23+ PSM models and verifying output in all four formats
 
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-dao-api](../../runtime/judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
+- [judo-sdk-common](../../runtime/judo-sdk-common): runtime/judo-sdk-common
+- [judo-psm-generator-sdk-core](../judo-psm-generator-sdk-core): template/judo-psm-generator-sdk-core
+
 ## Optional
 
 - [.github/workflows/build.yml](.github/workflows/build.yml): Main CI build pipeline

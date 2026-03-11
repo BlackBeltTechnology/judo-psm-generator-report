@@ -44,3 +44,8 @@ venv
 .release
 /**/.flattened-pom.xml
 .vscode
+.claude/commands/opsx
+.claude/skills/openspec-*.md
+.gemini
+.opencode
+.agent

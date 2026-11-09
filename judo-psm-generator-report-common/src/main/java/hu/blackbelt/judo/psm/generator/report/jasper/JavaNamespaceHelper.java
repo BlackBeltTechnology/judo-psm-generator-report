@@ -20,7 +20,7 @@ package hu.blackbelt.judo.psm.generator.report.jasper;
  * #L%
  */
 
-import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
@@ -41,7 +41,7 @@ import java.util.*;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
-import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
+import static org.apache.commons.lang3.StringUtils.capitalize;
 import static hu.blackbelt.judo.psm.generator.report.jasper.JavaReportHelper.apiPackageName;
 
 @TemplateHelper

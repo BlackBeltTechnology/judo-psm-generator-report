@@ -131,7 +131,7 @@ Dependency updates are configured in `.github/dependabot.yml`.
 - **OpenPDF 1.3.30** — PDF rendering (replaces iText)
 - **Spring Expression Language 5.0.0** — Expression evaluation within templates
 - **Google Guava 30.0** — Caching (`LoadingCache`) in helper classes
-- **Lombok 1.18.34** — Boilerplate reduction in helper classes
+- **Lombok 1.18.48** — Boilerplate reduction in helper classes
 
 ### JUDO platform dependencies
 - `judo-meta-psm` — PSM metamodel (EMF-based)
@@ -143,7 +143,7 @@ Dependency updates are configured in `.github/dependabot.yml`.
 ### Build & quality
 - **Maven 3.9.4** with `flatten-maven-plugin` for CI-friendly `${revision}` versioning
 - **JUnit Jupiter 5.6.2** — Test framework
-- **JaCoCo 0.8.12** — Code coverage
+- **JaCoCo 0.8.16** — Code coverage
 - **SonarQube** (`sonar-maven-plugin`) — Code quality analysis
 - **maven-bundle-plugin 5.1.2** — OSGi bundle generation
 - **jasperreports-plugin 3.5.1** — Compiles `.jrxml` → `.jasper` at build time

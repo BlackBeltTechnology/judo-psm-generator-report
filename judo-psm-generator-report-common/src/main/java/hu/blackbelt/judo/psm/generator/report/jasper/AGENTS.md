@@ -1,0 +1,15 @@
+# AGENTS.md — `judo-psm-generator-report-common/src/main/java/hu/blackbelt/judo/psm/generator/report/jasper`
+
+Template helpers of the JasperReports generator. Each `@TemplateHelper` class gives Handlebars templates naming, type-mapping, filtering and factory helpers over the PSM model.
+
+| File | Purpose |
+| --- | --- |
+| `AttributeHelper.java` | `@TemplateHelper` `AttributeHelper` with attribute predicates: `isParametrizedAttribute`, `isQueryOrDefaultValueAttribute`, `isDerivedAttribute`, `isOptionalAttribute`. In `hasDefaultValueAnnotation` the `\|\|` is not parenthesised, so the transfer-attribute annotation matches even without a binding. |
+| `JavaNamespaceHelper.java` | `@TemplateHelper` `JavaNamespaceHelper`: `safeName` appends `_` to Java keywords. `fqName` caches results in a Guava `LoadingCache` with no size bound. Provides `namedElementPackageName`, `namedElementLogicalName`, `namedElementAsmName` and `namedElementVariableName`. Imports `javax.swing.*`, which is unused. |
+| `JavaReportHelper.java` | `@TemplateHelper` `JavaReportHelper` maps PSM primitives to Java types and factory expressions. Enum factories call `PrimitiveFactory.intValue(0, n - 1)`, which never picks the last constant, and generated code for one-member enums throws. `apiPackageName` and `reportPackageName` call `equals` on possibly null prefixes. |
+| `MathHelper.java` | `@TemplateHelper` `MathHelper` with the `math` helper for `+ - * / %` on `BigDecimal`, `MathContext` precision 16 and optional `scale`. The javadoc promises DECIMAL64 and half-even rounding; the code uses HALF_UP. The error text says three parameters, but the check accepts two plus the value. |
+| `ModelHelper.java` | `@TemplateHelper` `ModelHelper`: `modelWrapper`, `getSpecifiedContainer`, `modelReportPackageName`, `isMatchWithFilter` and `allReportTransferObjectType`. `isMatchWithFilter` compiles the `reportFqNameFilter()` regex on every call and throws IllegalArgumentException for null input. |
+| `ObjectTypeHelper.java` | `@TemplateHelper` `ObjectTypeHelper` with type predicates and attribute and relation filters such as `allReportAttributes`, `allEmbeddedRelation`, `isEntity` and `isMetadataType`. Its lookups use static Guava caches keyed by EMF objects, with no eviction. |
+| `RelationHelper.java` | `@TemplateHelper` `RelationHelper` with `isDerivedRelation`, `isCollectionRelation` (upper bound -1) and `isParameterizedRelation`. The static imports `fqName` and `isMapped` are unused. |
+| `StoredVariableHelper.java` | `@TemplateHelper` and `@ContextAccessor` `StoredVariableHelper`. `bindContext` puts the handlebars context in a thread-local. Getters read `apiPrefix`, `reportPrefix` and `reportFqNameFilter`; `shouldGenerateLocalizationProperties` is true for a non-blank `locales` string. |
+| `UUIDType5.java` | Name-based UUID version 5 generator (SHA-1): `nameUUIDFromNamespaceAndString` and `nameUUIDFromNamespaceAndBytes` over the four `NAMESPACE_*` constants. Not annotated as a template helper; the charset is fixed to UTF-8. |

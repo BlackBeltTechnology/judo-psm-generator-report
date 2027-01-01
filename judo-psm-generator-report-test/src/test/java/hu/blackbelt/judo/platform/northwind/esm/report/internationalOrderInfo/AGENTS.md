@@ -1,6 +1,6 @@
 # AGENTS.md — `judo-psm-generator-report-test/src/test/java/hu/blackbelt/judo/platform/northwind/esm/report/internationalOrderInfo`
 
-Integration test of the generated `InternationalOrderInfo` report in the Northwind ESM sample, run for each output type.
+Integration test of the generated `InternationalOrderInfo` report generated from the Northwind PSM sample model (the package path says `esm`), run for each output type.
 
 | File | Purpose |
 | --- | --- |
